@@ -30,7 +30,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Initial SQLite Resource Catalog with atomic full-collection scans, SHA-256 snapshot recording, metadata listing, and resource inspection.
 - Catalog CLI commands: `civilization catalog scan`, `list`, `search`, `show`, `export`, `verify`, and `restore`.
 - Catalog database schema versioning through SQLite `PRAGMA user_version`; the default local database path `.civilization/catalog.sqlite3` is ignored by Git.
-- Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/show behavior, query behavior, and rejection of newer unsupported database versions.
+- Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/search/show/export/verify/restore behavior, manifest tampering and unsafe-path rejection, and rejection of newer unsupported database versions.
 - Portable CKD inventory manifest export, non-mutating verification, and restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
 - Unicode-aware case-insensitive substring search over indexed metadata.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
@@ -46,6 +46,8 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Catalog commit `565235beb0f1324cda6b1f49277018701491648b` passed GitHub Actions run 50457273237, including dependency installation, the full pytest suite, CKD validation, collection validation, and an end-to-end catalog scan/list against the repository knowledge collection.
 - Run 15: https://github.com/delokF/civilization-foundation/actions/runs/50456656392
 - Catalog implementation commit `2723b17428860b23f7513120da9a79fa7ef9d385` passed GitHub Actions run 50457228780: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.
+- Manifest export/restore commit `77805f90d235ae4414cc070958d547231717c829` passed GitHub Actions run 50457580372, including catalog manifest export and restore into a separate SQLite database.
+- Catalog search and non-mutating manifest verification commit `4c6c64118ae8a198b5335bc12b2a9aa0ce0cfe46` passed GitHub Actions run 50457849136, including the full pytest suite and end-to-end catalog search, verification, and restore.
 - No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
@@ -53,7 +55,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - The Resource Catalog prototype supports scan/list/search/show, CKD manifest export/verify/restore, and local index rebuild. Full archive packaging and all-file integrity coverage remain incomplete.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
-- No standalone SHA-256 verification command or integrity manifest covering all collection files; current manifest covers CKD documents only.
+- No integrity manifest covering all collection files; the current SHA-256 manifest covers CKD documents only.
 - No full archive packaging/import/export workflow; current export/restore handles a CKD inventory manifest and rebuilds the local index.
 - No independent offline viewer or full-text search index; current catalog search is a local metadata substring scan.
 - No production Civilization OS or custom kernel.

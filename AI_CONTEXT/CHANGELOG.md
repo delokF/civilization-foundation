@@ -8,6 +8,7 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Updated the master specification, architecture, project overview, decisions, roadmap, and README to remove AI as a required system domain or software milestone.
 - Added `docs/governance/knowledge-quality-standard.md`, defining systematic scope and coverage planning, evidence and source quality, beginner-to-advanced instructional depth, uncertainty, review gates, reproducibility, licensing, and explicit gap management.
 - Added a broad Mathematics coverage map with topic identifiers, learning levels, cross-domain prerequisites, status tracking, explicit gaps, and a proposed foundational article sequence.
+- Added three source records and a detailed Mathematics resource on numerals, decimal place value, zero as a placeholder, decimal fractions, binary, hexadecimal, and metric-prefix relationships. Attached source provenance to the earlier Counting Numbers and Zero draft and updated the coverage map to reflect the actual corpus.
 - Required all contributors to read the knowledge quality standard before creating or editing Civilization Knowledge. Updated the knowledge collection guidance and AI agent startup instructions.
 
 - Expanded README to describe the Civilization OS mission and its eight conceptual systems.

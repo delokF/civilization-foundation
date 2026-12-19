@@ -127,6 +127,11 @@ def test_catalog_cli_scan_list_and_show(tmp_path: Path, capsys: pytest.CaptureFi
     ]) == 0
     assert "EXPORTED: 1 resource(s)" in capsys.readouterr().out
 
+    assert main([
+        "catalog", "verify", "--manifest", str(manifest), "--root", str(root),
+    ]) == 0
+    assert "VERIFIED: 1 resource(s)" in capsys.readouterr().out
+
     restored_database = tmp_path / "restored.sqlite3"
     assert main([
         "catalog", "restore", "--manifest", str(manifest),
@@ -160,6 +165,7 @@ def test_manifest_export_and_restore_rebuild_catalog(tmp_path: Path) -> None:
     manifest = tmp_path / "portable-manifest.json"
 
     assert source_catalog.export_manifest(root, manifest) == 1
+    assert source_catalog.verify_manifest(manifest, root) == 1
     payload = json.loads(manifest.read_text(encoding="utf-8"))
     assert payload["format"] == "civilization-resource-catalog"
     assert payload["resource_count"] == 1
@@ -182,6 +188,8 @@ def test_manifest_restore_rejects_modified_source_file(tmp_path: Path) -> None:
     document["metadata"]["title"] += " changed"
     resource_file.write_text(json.dumps(document), encoding="utf-8")
 
+    with pytest.raises(CatalogError, match="Integrity check failed"):
+        catalog.verify_manifest(manifest, root)
     with pytest.raises(CatalogError, match="Integrity check failed"):
         catalog.restore_manifest(manifest, root, SCHEMAS)
     assert catalog.list_resources() == before

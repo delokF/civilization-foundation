@@ -56,6 +56,10 @@ The first deliverable is not the OS kernel. It is Civilization Foundation v0.1: 
 - Require qualified review and explicit limitations for high-consequence knowledge.
 - Avoid content that enables violence, weapon construction, or other harmful activity.
 
+## Knowledge quality requirements
+
+Before creating or editing Civilization Knowledge, read `docs/governance/knowledge-quality-standard.md`. It defines source quality, coverage planning, educational depth, uncertainty, review gates, reproducibility, licensing, and explicit gap tracking. Do not claim a resource is complete or verified without meeting its stated criteria.
+
 ## AI-agnostic documentation maintenance
 
 Documentation is part of the product. Every significant change must leave enough context for the next contributor, including agents using a different model.

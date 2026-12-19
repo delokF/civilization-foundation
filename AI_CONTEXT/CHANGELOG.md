@@ -20,4 +20,7 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - GitHub Actions run 1 passed: dependency installation, pytest, and the Basic Electricity CLI validation all completed successfully.
 - Added the initial Mathematics category and original CKD article "Counting Numbers and Zero". It is marked unreviewed, has no external source records, and retains unknown redistribution licensing.
 - Added knowledge collection conventions and a test that validates all CKD documents under knowledge/.
-- CI runs triggered by the subsequent knowledge commits were still in progress or queued at the time of this update; do not infer their result from run 1.
+- Added the Collection Validation module and CLI command. It checks duplicate IDs, missing cross-references, category parent cycles, and learning-path prerequisite cycles.
+- Added automated tests for missing category references, duplicate resource IDs, and prerequisite cycles.
+- Added Collection Validation documentation and extended GitHub Actions to invoke the collection validator.
+- The initial Mathematics collection CI run passed its pytest and CKD validation steps. The new collection CLI workflow run was still in progress at the time of this update.

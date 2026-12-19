@@ -6,7 +6,8 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 from typing import Any
 
 from civilization_foundation.collection import validate_collection
@@ -14,6 +15,8 @@ from civilization_foundation.validator import DocumentReadError, ValidationSetup
 
 
 CATALOG_SCHEMA_VERSION = 1
+MANIFEST_FORMAT = "civilization-resource-catalog"
+MANIFEST_FORMAT_VERSION = 1
 
 
 class CatalogError(Exception):
@@ -130,6 +133,8 @@ class ResourceCatalog:
 
         records: list[tuple[Any, ...]] = []
         for path in sorted(collection_root.rglob("*.ckd.json")):
+            if path.is_symlink() or not path.resolve().is_relative_to(collection_root):
+                raise CatalogError(f"CKD file must be a regular file inside the collection: {path}")
             document = _read_ckd(path)
             metadata = document["metadata"]
             relative_path = path.relative_to(collection_root).as_posix()
@@ -190,6 +195,150 @@ class ResourceCatalog:
             raise CatalogError(f"Cannot list catalog resources: {exc}") from exc
         finally:
             connection.close()
+
+    @staticmethod
+    def _resource_files(root: Path) -> list[Path]:
+        files = sorted(root.rglob("*.ckd.json"))
+        for path in files:
+            if path.is_symlink() or not path.resolve().is_relative_to(root):
+                raise CatalogError(f"CKD file must be a regular file inside the collection: {path}")
+            if not path.is_file():
+                raise CatalogError(f"CKD resource is not a regular file: {path}")
+        return files
+
+    def export_manifest(self, root: str | Path, output: str | Path) -> int:
+        """Write a portable inventory of indexed CKD files and their SHA-256 digests."""
+        collection_root = Path(root).resolve()
+        if not collection_root.is_dir():
+            raise CatalogError(f"Knowledge directory does not exist: {collection_root}")
+
+        records = self.list_resources(limit=2**31 - 1)
+        indexed_paths = {record.relative_path: record for record in records}
+        source_paths = self._resource_files(collection_root)
+        discovered_paths = {path.relative_to(collection_root).as_posix() for path in source_paths}
+        if discovered_paths != set(indexed_paths):
+            raise CatalogError(
+                "The catalog does not match the current CKD file inventory; run catalog scan first."
+            )
+
+        manifest_resources: list[dict[str, Any]] = []
+        for path in source_paths:
+            relative_path = path.relative_to(collection_root).as_posix()
+            record = indexed_paths[relative_path]
+            size = path.stat().st_size
+            digest = _sha256(path)
+            if size != record.file_size or digest != record.sha256:
+                raise CatalogError(
+                    f"Resource '{relative_path}' changed since the last catalog scan; run catalog scan first."
+                )
+            manifest_resources.append(
+                {"id": record.resource_id, "path": relative_path, "sha256": digest, "size": size}
+            )
+
+        destination = Path(output)
+        if destination.resolve() in {path.resolve() for path in source_paths}:
+            raise CatalogError("Manifest output must not overwrite a CKD source file.")
+        manifest = {
+            "format": MANIFEST_FORMAT,
+            "format_version": MANIFEST_FORMAT_VERSION,
+            "resource_count": len(manifest_resources),
+            "resources": manifest_resources,
+        }
+        temporary: Path | None = None
+        try:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(destination.name + ".tmp")
+            temporary.write_text(
+                json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+            temporary.replace(destination)
+        except OSError as exc:
+            raise CatalogError(f"Cannot write catalog manifest '{destination}': {exc}") from exc
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+        return len(manifest_resources)
+
+    def restore_manifest(
+        self,
+        manifest_path: str | Path,
+        root: str | Path,
+        schemas_dir: str | Path,
+    ) -> int:
+        """Verify a portable manifest against CKD files, then rebuild the SQLite index."""
+        collection_root = Path(root).resolve()
+        if not collection_root.is_dir():
+            raise CatalogError(f"Knowledge directory does not exist: {collection_root}")
+        try:
+            with Path(manifest_path).open("r", encoding="utf-8") as stream:
+                manifest = json.load(stream)
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise CatalogError(f"Cannot read catalog manifest '{manifest_path}': {exc}") from exc
+
+        if not isinstance(manifest, dict):
+            raise CatalogError("Catalog manifest root must be a JSON object.")
+        if manifest.get("format") != MANIFEST_FORMAT:
+            raise CatalogError("Unsupported catalog manifest format.")
+        if manifest.get("format_version") != MANIFEST_FORMAT_VERSION:
+            raise CatalogError("Unsupported catalog manifest version.")
+        entries = manifest.get("resources")
+        if not isinstance(entries, list) or manifest.get("resource_count") != len(entries):
+            raise CatalogError("Catalog manifest resource_count does not match its resources array.")
+
+        expected: dict[str, tuple[str, str, int]] = {}
+        seen_ids: set[str] = set()
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"id", "path", "sha256", "size"}:
+                raise CatalogError("Each manifest resource must contain exactly id, path, sha256, and size.")
+            resource_id = entry["id"]
+            relative = entry["path"]
+            digest = entry["sha256"]
+            size = entry["size"]
+            if not isinstance(resource_id, str) or not resource_id:
+                raise CatalogError("Manifest resource IDs must be non-empty strings.")
+            if resource_id in seen_ids:
+                raise CatalogError(f"Duplicate resource ID in manifest: {resource_id}")
+            if not isinstance(relative, str) or not relative or "\\\\" in relative:
+                raise CatalogError(f"Invalid portable resource path: {relative!r}")
+            portable_path = PurePosixPath(relative)
+            if portable_path.is_absolute() or any(part in {"", ".", ".."} for part in portable_path.parts):
+                raise CatalogError(f"Unsafe resource path in manifest: {relative!r}")
+            if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
+                raise CatalogError(f"Invalid SHA-256 digest for resource '{resource_id}'.")
+            if isinstance(size, bool) or not isinstance(size, int) or size < 0:
+                raise CatalogError(f"Invalid file size for resource '{resource_id}'.")
+            if relative in expected:
+                raise CatalogError(f"Duplicate resource path in manifest: {relative}")
+            expected[relative] = (resource_id, digest, size)
+            seen_ids.add(resource_id)
+
+        actual_files = self._resource_files(collection_root)
+        actual_paths = {path.relative_to(collection_root).as_posix() for path in actual_files}
+        if actual_paths != set(expected):
+            missing = sorted(set(expected) - actual_paths)
+            extra = sorted(actual_paths - set(expected))
+            raise CatalogError(
+                f"Manifest inventory does not match collection files. Missing: {missing}; extra: {extra}"
+            )
+
+        for path in actual_files:
+            relative = path.relative_to(collection_root).as_posix()
+            resource_id, expected_digest, expected_size = expected[relative]
+            if not path.resolve().is_relative_to(collection_root):
+                raise CatalogError(f"Manifest path escapes the collection root: {relative}")
+            document = _read_ckd(path)
+            actual_id = document["metadata"].get("id")
+            if actual_id != resource_id:
+                raise CatalogError(
+                    f"Resource ID mismatch for '{relative}': manifest has '{resource_id}', file has '{actual_id}'."
+                )
+            actual_size = path.stat().st_size
+            actual_digest = _sha256(path)
+            if actual_size != expected_size or actual_digest != expected_digest:
+                raise CatalogError(f"Integrity check failed for resource '{relative}'.")
+
+        return self.scan(collection_root, schemas_dir)
 
     def get_resource(self, resource_id: str) -> dict[str, Any] | None:
         connection = self._connect()

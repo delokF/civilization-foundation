@@ -42,3 +42,5 @@ jobs:
           civilization catalog restore --manifest .civilization/catalog-manifest.json --root knowledge --schemas-dir schemas/v0.1 --database .civilization/restored.sqlite3
           civilization catalog list --database .civilization/restored.sqlite3
           civilization catalog search counting --database .civilization/restored.sqlite3
+          civilization integrity create --root knowledge --output .civilization/knowledge-integrity.json
+          civilization integrity verify --root knowledge --manifest .civilization/knowledge-integrity.json

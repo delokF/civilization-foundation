@@ -1,44 +1,52 @@
 # Current Project State
 
 **Last documentation update:** 2026-12-19  
-**Branch:** `main` (verify before relying on this value)  
-**Status:** Expanded project specification and contributor context; software implementation is not yet established.
+**Branch:** `main`  
+**Last verified documentation commit:** `b1e7b2d1d6d8ba3942ce15b800ea2bd0ec33f8ed`  
+**Status:** Master specification, contributor context, and first draft data contracts are present. Application implementation has not started.
 
-## Repository facts
+## Verified repository state
 
-The GitHub repository is `delokF/civilization-foundation`. The repository contains an initial scaffold and project documentation. This file is a documentation baseline and must be checked against the current Git tree before implementation work.
+The GitHub repository is `delokF/civilization-foundation`. The updated project documentation, five draft v0.1 JSON Schemas, and one CKD example were fetched successfully from the `main` branch after creation.
 
-The documentation update adds a master specification and a concrete v0.1 implementation plan. It does not itself implement the catalog, schemas, validators, or other software.
+The schemas cover resource metadata, Civilization Knowledge Documents, categories, learning paths, and source records. The Basic Electricity example is explicitly marked unreviewed and is conceptual material only.
 
-## What exists at the documentation level
+## What exists
 
-- Project mission and five mission pillars.
-- Eight conceptual system domains.
-- AI-agnostic startup, execution, validation, and handoff rules.
+- Project mission, five mission pillars, and eight conceptual system domains.
+- AI-agnostic startup, execution, validation, documentation-maintenance, and handoff rules.
 - Master specification for the long-term Civilization OS ecosystem.
-- Initial conceptual architecture and dependency constraints.
-- Initial editorial, safety, and governance principles.
-- Roadmap and decision register.
-- A concrete first implementation plan for Civilization Foundation v0.1.
+- Initial architecture, governance, editorial, and safety policies.
+- Roadmap, decision register, and v0.1 implementation plan.
+- Draft JSON Schema 2020-12 contracts under `schemas/v0.1/`.
+- A small CKD example at `examples/basic-electricity-intro.ckd.json`.
+
+## Validation performed
+
+- All five schema files and the CKD example were fetched from GitHub.
+- All six JSON documents parsed successfully as JSON.
+- The CKD schema's relative reference to `resource.schema.json` resolves to the expected file.
+- The example contains the required metadata fields defined by the resource schema.
+- **Formal JSON Schema validation has not yet been run.**
+- No automated test framework has been selected or executed.
+- No application build or runtime test exists.
 
 ## Not implemented or not verified
 
 - No production Civilization OS or custom kernel.
 - No bootable distribution.
-- No working Resource Catalog application verified.
-- No complete CKD schema and validator verified.
-- No category/taxonomy engine.
-- No Learning Path schema or prerequisite validator.
+- No Resource Catalog application or SQLite database.
+- No schema validation CLI or automated schema test suite.
+- No category/taxonomy engine or prerequisite-graph validator.
 - No source/license registry implementation.
-- No SHA-256 package verification tool.
+- No SHA-256 file/package verification tool.
 - No offline search/viewer or import/export workflow.
 - No global replication or synchronization system.
-- No complete encyclopedia or history archive.
-- No educational curriculum corpus.
+- No complete encyclopedia, history archive, or curriculum corpus.
 - No AI model, training pipeline, or AI service.
-- No CI pipeline or full automated test suite verified.
+- No CI pipeline.
 
-Do not treat empty component directories or planned documents as implemented functionality.
+A schema file is a data contract draft, not an implementation of the system described by that contract. A sample document is not evidence that a full knowledge collection exists.
 
 ## Current authoritative direction
 
@@ -46,18 +54,17 @@ Read `CIVILIZATION_OS_MASTER_SPECIFICATION.md` for the full mission and target a
 
 The first implementation milestone is `FOUNDATION_IMPLEMENTATION_PLAN.md`: build a local, offline-capable resource catalog and knowledge-data foundation before attempting a bootable OS.
 
-Initial prototype technologies proposed: Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. These choices apply to the first prototype and may be revisited through recorded decisions.
+The proposed first-prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. The stack and schema contracts remain subject to project-owner review where recorded as proposed or unresolved.
 
 ## Immediate next work
 
-1. Inspect the actual repository tree, branch, commit, schemas, and tests.
-2. Define versioned CKD, category, and learning-path schemas.
-3. Define source/license/provenance metadata.
-4. Implement validation and tests.
-5. Implement the smallest local catalog prototype.
-6. Add the Basic Electricity demonstration document.
-7. Demonstrate export, offline readability, and integrity verification.
+1. Review and approve or revise the v0.1 data contracts.
+2. Decide the first-prototype validation/test stack.
+3. Run formal JSON Schema validation against valid and invalid fixtures.
+4. Add tests for references, duplicate identifiers, missing resources, and learning-path cycles.
+5. Implement the local catalog and integrity commands.
+6. Verify offline operation, export, and restore from a clean checkout.
 
 ## Accuracy rule
 
-Update this file only after checking the repository and running relevant commands. State which branch and revision were inspected. Never claim tests passed unless they were actually executed.
+Update this file only after checking the repository and running relevant commands. Record the branch and revision inspected. Never claim tests passed unless they were actually executed.

@@ -85,14 +85,16 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [ ] Add regional adaptations and language coverage.
 - [ ] Establish expert review for high-consequence materials.
 
-## Phase 7 — Civilization AI
+## Phase 7 — Artificial Intelligence Knowledge Collection
 
-- [ ] Document the path from algorithms and mathematics to machine learning.
-- [ ] Preserve lawful, documented datasets and reproducible training examples.
-- [ ] Develop provider-neutral AI interfaces.
-- [ ] Evaluate small local models for constrained hardware.
-- [ ] Add source-grounded assistance and human review.
-- [ ] Keep all essential knowledge functions available without AI.
+This is a Civilization Knowledge subject area, not a software subsystem.
+
+- [ ] Build a complete learning map from mathematics, logic, statistics, and programming to AI.
+- [ ] Explain algorithms, classical AI, machine learning, neural networks, model architectures, data pipelines, training, evaluation, deployment, maintenance, and research methods.
+- [ ] Include reproducible educational implementations and progressively more demanding projects.
+- [ ] Document hardware, compute, data, energy, licensing, privacy, bias, and safety constraints.
+- [ ] Preserve sources, alternative approaches, limitations, and review status.
+- [ ] Do not add an AI runtime, assistant, provider adapter, or model dependency to Civilization OS.
 
 ## Phase 8 — Civilization Core / OS
 

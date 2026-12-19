@@ -59,6 +59,17 @@ def build_parser() -> argparse.ArgumentParser:
     show.add_argument("resource_id")
     show.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
 
+    export = catalog_commands.add_parser("export", help="export a portable resource inventory manifest")
+    export.add_argument("--root", type=Path, default=Path("knowledge"))
+    export.add_argument("--output", type=Path, required=True)
+    export.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+
+    restore = catalog_commands.add_parser("restore", help="verify a manifest and rebuild the local catalog")
+    restore.add_argument("--manifest", type=Path, required=True)
+    restore.add_argument("--root", type=Path, default=Path("knowledge"))
+    restore.add_argument("--schemas-dir", type=Path, default=Path("schemas/v0.1"))
+    restore.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+
     return parser
 
 
@@ -107,6 +118,14 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"NOT FOUND: {args.resource_id}", file=sys.stderr)
                     return 1
                 print(json.dumps(record, ensure_ascii=False, indent=2))
+                return 0
+            if args.catalog_command == "export":
+                count = catalog.export_manifest(args.root, args.output)
+                print(f"EXPORTED: {count} resource(s) to {args.output}")
+                return 0
+            if args.catalog_command == "restore":
+                count = catalog.restore_manifest(args.manifest, args.root, args.schemas_dir)
+                print(f"RESTORED: {count} resource(s) into {args.database}")
                 return 0
         except CatalogError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)

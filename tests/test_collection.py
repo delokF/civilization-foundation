@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import civilization_foundation.collection as collection_module
 from civilization_foundation.collection import validate_collection
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,3 +99,17 @@ def test_learning_path_prerequisite_cycle_is_reported(tmp_path: Path) -> None:
     issues = validate_collection(tmp_path, SCHEMAS)
 
     assert any(issue.code == "learning_path_cycle" for issue in issues)
+
+def test_collection_loads_schema_registry_only_once(monkeypatch) -> None:
+    original_loader = collection_module.load_schema_registry
+    calls = 0
+
+    def counted_loader(schemas_dir):
+        nonlocal calls
+        calls += 1
+        return original_loader(schemas_dir)
+
+    monkeypatch.setattr(collection_module, "load_schema_registry", counted_loader)
+
+    assert collection_module.validate_collection(KNOWLEDGE, SCHEMAS) == []
+    assert calls == 1

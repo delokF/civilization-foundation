@@ -44,11 +44,12 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - GitHub Actions run 15 also passed all steps after the collection CLI error-handling update.
 - Catalog commit `565235beb0f1324cda6b1f49277018701491648b` passed GitHub Actions run 50457273237, including dependency installation, the full pytest suite, CKD validation, collection validation, and an end-to-end catalog scan/list against the repository knowledge collection.
 - Run 15: https://github.com/delokF/civilization-foundation/actions/runs/50456656392
-- Catalog implementation commit `2723b17428860b23f7513120da9a79fa7ef9d385` passed GitHub Actions run 50457228780: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.\n- No claim is made that the Mathematics article has received independent subject-matter review.
+- Catalog implementation commit `2723b17428860b23f7513120da9a79fa7ef9d385` passed GitHub Actions run 50457228780: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.
+- No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
 
-- No complete Resource Catalog milestone yet: portable metadata export/restore, search, and dedicated digest verification remain unimplemented.
+- The Resource Catalog prototype is implemented with scan/list/show, CKD manifest export, and verified index restore; local search and broader archive workflows remain incomplete.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
 - No standalone SHA-256 verification command or integrity manifest covering all collection files; current manifest covers CKD documents only.

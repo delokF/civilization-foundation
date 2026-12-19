@@ -83,5 +83,5 @@ The manifest inventories CKD files only. It does not package or hash category, s
 - One scan represents one selected collection root per database.
 - Search is a simple linear scan over indexed metadata; full-text indexing and category/source/learning-path-specific filters are not yet implemented.
 - Full archive packaging, all-file manifests, and independent database backup/restore workflows remain future work.
-- A standalone `catalog verify` command checks the CKD manifest; manifests for non-CKD collection files are not yet implemented.
+- `catalog verify` checks the CKD inventory manifest. Use the separate `civilization integrity` commands for all regular files under a collection root.
 - The database schema is an initial implementation contract, not a permanent public API.

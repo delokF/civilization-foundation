@@ -354,6 +354,45 @@ class ResourceCatalog:
 
         return self.scan(collection_root, schemas_dir)
 
+    def search_resources(self, query: str, limit: int = 100) -> list[CatalogRecord]:
+        """Search indexed metadata using a Unicode-aware case-insensitive substring match."""
+        needle = query.strip().casefold()
+        if not needle:
+            raise CatalogError("Search query must not be empty.")
+        if limit < 1:
+            raise CatalogError("Limit must be a positive integer.")
+
+        connection = self._connect()
+        try:
+            cursor = connection.execute(
+                """
+                SELECT resource_id, title, resource_type, version, language,
+                       relative_path, sha256, file_size, license_status, review_status,
+                       metadata_json
+                FROM catalog_resources
+                ORDER BY title COLLATE NOCASE, resource_id
+                """
+            )
+            matches: list[CatalogRecord] = []
+            for row in cursor:
+                searchable = " ".join(
+                    str(row[key])
+                    for key in (
+                        "resource_id", "title", "resource_type", "version",
+                        "language", "relative_path", "metadata_json",
+                    )
+                )
+                if needle in searchable.casefold():
+                    values = {key: row[key] for key in row.keys() if key != "metadata_json"}
+                    matches.append(CatalogRecord(**values))
+                    if len(matches) >= limit:
+                        break
+            return matches
+        except sqlite3.Error as exc:
+            raise CatalogError(f"Cannot search catalog resources: {exc}") from exc
+        finally:
+            connection.close()
+
     def get_resource(self, resource_id: str) -> dict[str, Any] | None:
         connection = self._connect()
         try:

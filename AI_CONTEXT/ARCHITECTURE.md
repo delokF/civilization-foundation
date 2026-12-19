@@ -36,13 +36,26 @@ Prefer dependencies flowing from user interfaces toward stable domain contracts 
 
 A failure in AI, network synchronization, or a graphical client must not make local knowledge unreadable. The catalog must support export to documented files. Avoid turning a small local prototype into unnecessary distributed services.
 
-## 5. Portability and OS strategy
+## 5. Portability and minimal OS strategy
 
-The long-term goal is a bootable Civilization OS on multiple hardware families where feasible. Do not interpret “any hardware” as a guarantee. Define support through documented hardware profiles and actual tests.
+The approved direction is a deliberately small Civilization OS base, with larger capabilities layered on top. The minimum image must contain only the functionality required to boot on a supported target, initialize essential hardware, manage memory and processes, access supported storage/filesystems, provide essential system services, and offer a basic recovery/access path.
 
-Do not begin by writing a custom kernel. Evaluate mature OS foundations and boot technologies when the knowledge platform is mature enough to justify OS integration. Preserve the ability to use the knowledge corpus on existing operating systems and ordinary tools.
+The OS must not require the knowledge archive, graphical desktop, AI runtime, network services, or optional applications to be included in its minimum image. The archive is a separate portable distribution and must remain readable from other operating systems using documented tools and formats.
 
-Candidate targets include x86_64, ARM64, and RISC-V; each requires independent feasibility and hardware validation.
+Provide both a command-line mode and a lightweight graphical mode. Optional services and subsystems should be independently disableable, with explicit dependency and resource documentation. Essential local knowledge access must not depend on internet connectivity, AI, or a graphical session.
+
+The long-term goal is support across multiple hardware families, not an unqualified guarantee to run on literally every device. Treat x86_64, ARM64, and RISC-V as candidate targets; publish support only after documented boot, driver, storage, and recovery tests on real or appropriately emulated hardware.
+
+Do not begin by writing a custom kernel. First build the portable knowledge foundation and evaluate mature OS bases. A custom kernel remains a long-term research direction, not a v0.1 deliverable. The programming language and kernel architecture are not yet selected. If custom low-level work is eventually approved, evaluate C, C++, and assembly by subsystem and hardware requirements rather than mandating one language for the whole OS.
+
+### 5.1 Layer boundaries
+
+1. **Minimal Core:** boot integration, kernel, essential drivers, memory/process management, filesystems, basic system services, recovery and CLI access.
+2. **Optional Platform:** lightweight GUI, catalog/search clients, package tools, networking, synchronization, and other user applications.
+3. **Independent Knowledge Archive:** separately stored and distributable content packages, metadata, indexes, and integrity manifests.
+4. **Optional AI:** replaceable local or remote AI components; never required for basic OS or archive access.
+
+The layers must communicate through documented interfaces and portable formats. Failure or removal of an optional layer must not corrupt or make the archive inaccessible.
 
 ## 6. Knowledge architecture
 

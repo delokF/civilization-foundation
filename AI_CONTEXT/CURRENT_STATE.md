@@ -78,8 +78,8 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 ## Immediate next work
 
-1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
-2. Design full archive packaging/import/export and test clean restore from a copied archive.
+1. Obtain the owner's decision on proposal P-001 in `DECISIONS.md` (directory-based portable archive layout).
+2. Implement archive export/restore after the format is approved; include schemas, integrity verification, collection validation, and catalog rebuild.
 3. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 ## Accuracy rule
 

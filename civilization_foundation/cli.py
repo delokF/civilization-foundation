@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "catalog":
-        catalog = ResourceCatalog(args.database)
+        catalog = ResourceCatalog(getattr(args, "database", Path(".civilization/catalog.sqlite3")))
         try:
             if args.catalog_command == "scan":
                 count = catalog.scan(args.root, args.schemas_dir)

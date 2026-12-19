@@ -30,7 +30,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Initial SQLite Resource Catalog with atomic full-collection scans, SHA-256 snapshot recording, metadata listing, and resource inspection.
 - Catalog CLI commands: `civilization catalog scan`, `civilization catalog list`, and `civilization catalog show`.
 - Catalog database schema versioning through SQLite `PRAGMA user_version`; the default local database path `.civilization/catalog.sqlite3` is ignored by Git.
-- Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, and query behavior.
+- Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/show behavior, query behavior, and rejection of newer unsupported database versions.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
 
 ## Validation performed
@@ -42,7 +42,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - GitHub Actions run 13 passed the full pytest suite, Basic Electricity validation, and Civilization Knowledge collection validation.
 - GitHub Actions run 15 also passed all steps after the collection CLI error-handling update.
 - Run 15: https://github.com/delokF/civilization-foundation/actions/runs/50456656392
-- No claim is made that the Mathematics article has received independent subject-matter review.
+- Catalog implementation commit `2723b17428860b23f7513120da9a79fa7ef9d385` passed GitHub Actions run 50457228780: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.\n- No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
 

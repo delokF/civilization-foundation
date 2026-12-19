@@ -25,12 +25,13 @@ This register separates owner-approved decisions from proposals and unresolved q
 - **Reason:** Access must survive application and platform changes.
 - **Consequence:** Human-readable source formats and documented exports are required.
 
-### D-003 — AI is optional
+### D-003 — No required or built-in AI subsystem
 
 - **Status:** Approved.
-- **Decision:** Essential knowledge access must not require a particular AI provider or model.
-- **Reason:** Preserve independence and availability.
-- **Consequence:** AI integrations are replaceable optional adapters.
+- **Date:** 2026-12-19.
+- **Decision:** Civilization OS and Civilization Foundation do not require or include a built-in AI subsystem, assistant, model runtime, or provider integration. The knowledge corpus must document artificial intelligence thoroughly, including how to understand and build AI systems.
+- **Reason:** The system must remain small, independent, maintainable, and fully usable without AI. AI is a subject of study, not a dependency of the platform.
+- **Consequences:** Do not design core services, interfaces, or roadmap milestones around an internal AI assistant. Create comprehensive AI learning resources inside Civilization Knowledge. Users may independently install external tools, but they are outside the required project architecture.
 
 ### D-004 — Build the knowledge foundation before custom OS engineering
 

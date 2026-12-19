@@ -1,6 +1,6 @@
 # SQLite Resource Catalog
 
-**Status:** Implemented initial local index (catalog schema version 1).
+**Status:** Implemented local catalog prototype with manifest export/restore (catalog schema version 1; manifest format version 1).
 
 ## Purpose and storage boundary
 

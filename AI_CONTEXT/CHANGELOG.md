@@ -23,4 +23,4 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Added the Collection Validation module and CLI command. It checks duplicate IDs, missing cross-references, category parent cycles, and learning-path prerequisite cycles.
 - Added automated tests for missing category references, duplicate resource IDs, and prerequisite cycles.
 - Added Collection Validation documentation and extended GitHub Actions to invoke the collection validator.
-- The initial Mathematics collection CI run passed its pytest and CKD validation steps. The new collection CLI workflow run was still in progress at the time of this update.
+- GitHub Actions run 15 passed dependency installation, the complete pytest suite, Basic Electricity validation, and knowledge collection validation.

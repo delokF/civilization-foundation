@@ -28,6 +28,18 @@ civilization catalog list --database .civilization/catalog.sqlite3
 civilization catalog show \
   cf:knowledge:mathematics:counting-numbers-and-zero \
   --database .civilization/catalog.sqlite3
+
+# Export the indexed CKD inventory and SHA-256 values.
+civilization catalog export \
+  --root knowledge \
+  --output .civilization/catalog-manifest.json
+
+# Verify the manifest against the CKD files and rebuild another local index.
+civilization catalog restore \
+  --manifest .civilization/catalog-manifest.json \
+  --root knowledge \
+  --schemas-dir schemas/v0.1 \
+  --database .civilization/restored.sqlite3
 ```
 
 The default database path is `.civilization/catalog.sqlite3`. It is intended to remain local and should not be committed as a substitute for the source files.
@@ -48,6 +60,16 @@ A successful scan removes stale rows for files that no longer exist. Repeating a
 The database records its schema version in SQLite's `PRAGMA user_version`. Version 1 is initialized automatically. A database created by a newer unsupported catalog version is rejected rather than modified.
 
 Because the catalog is derived data, it can be deleted and rebuilt by running `catalog scan`. Do not manually edit its rows. Future database changes require explicit versioned migrations and tests.
+
+## Portable manifest and restore
+
+The version 1 JSON manifest records each indexed CKD resource's stable ID, collection-relative path, byte size, and SHA-256 digest. It contains no absolute paths and does not replace the CKD files.
+
+`catalog export` refuses to export when the current CKD inventory differs from the index or a file has changed since scanning. `catalog restore` validates the manifest structure, rejects duplicate IDs/paths and unsafe paths, requires an exact match with the collection's CKD file inventory, verifies each file's size and digest, checks the resource ID inside each document, and then rebuilds the SQLite index through the normal collection-validation gate.
+
+The manifest detects accidental or malicious byte changes relative to the manifest. It is not digitally signed, so it does not prove who created it. Protecting publisher authenticity requires a separately designed signature and key-trust system.
+
+The manifest inventories CKD files only. It does not package or hash category, source, learning-path, schema, or other collection files. Keep the complete knowledge directory when moving an archive; broader archive packaging and manifests remain future work.
 
 ## Current limitations
 

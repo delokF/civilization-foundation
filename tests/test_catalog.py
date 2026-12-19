@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import json
 import shutil
+import sqlite3
 from pathlib import Path
 
 import pytest
 
 from civilization_foundation.catalog import CatalogError, ResourceCatalog
+from civilization_foundation.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas" / "v0.1"
@@ -93,3 +95,38 @@ def test_list_limit_must_be_positive(tmp_path: Path) -> None:
 def test_show_returns_none_for_unknown_id(tmp_path: Path) -> None:
     catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
     assert catalog.get_resource("missing.resource") is None
+
+def test_catalog_cli_scan_list_and_show(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = make_collection(tmp_path / "knowledge")
+    database = tmp_path / "catalog.sqlite3"
+
+    assert main([
+        "catalog", "scan", "--root", str(root),
+        "--schemas-dir", str(SCHEMAS), "--database", str(database),
+    ]) == 0
+    assert "INDEXED: 1 resource(s)" in capsys.readouterr().out
+
+    assert main(["catalog", "list", "--database", str(database)]) == 0
+    assert "Counting Numbers and Zero" in capsys.readouterr().out
+
+    assert main([
+        "catalog", "show",
+        "cf:knowledge:mathematics:counting-numbers-and-zero",
+        "--database", str(database),
+    ]) == 0
+    assert '"title": "Counting Numbers and Zero"' in capsys.readouterr().out
+
+
+def test_newer_database_schema_is_rejected_without_modification(tmp_path: Path) -> None:
+    database = tmp_path / "catalog.sqlite3"
+    connection = sqlite3.connect(database)
+    connection.execute("PRAGMA user_version = 99")
+    connection.close()
+
+    catalog = ResourceCatalog(database)
+    with pytest.raises(CatalogError, match="newer than supported"):
+        catalog.list_resources()
+
+    connection = sqlite3.connect(database)
+    assert connection.execute("PRAGMA user_version").fetchone()[0] == 99
+    connection.close()

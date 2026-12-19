@@ -36,7 +36,7 @@ Exit codes:
 
 ## Checks
 
-The initial implementation checks document schemas, duplicate resource/category/
+The schema registry is loaded and meta-validated once per collection run, then reused for every discovered document. This avoids repeated schema file reads and schema meta-validation as a collection grows.\n\nThe initial implementation checks document schemas, duplicate resource/category/
 source/learning-path IDs, missing resource category/source/related-resource
 references, missing category parents or replacements, category parent cycles,
 missing learning-path resources and prerequisite steps, duplicate step IDs,

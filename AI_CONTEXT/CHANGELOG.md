@@ -16,5 +16,8 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Recorded owner approval of the Civilization Foundation v0.1 stack: Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git.
 - Added the initial Python package, JSON Schema 2020-12 Validation Engine, local relative-reference registry, and command-line validation entry point.
 - Added initial pytest cases and Validation Engine documentation.
-- Python modules passed a local syntax check. An isolated smoke test confirmed relative schema-reference resolution and nested validation errors using a minimal schema fixture.
-- The full repository pytest suite and CLI run against the committed Basic Electricity example remain pending.
+- Added a GitHub Actions workflow for dependency installation, automated tests, and validation of the Basic Electricity example.
+- GitHub Actions run 1 passed: dependency installation, pytest, and the Basic Electricity CLI validation all completed successfully.
+- Added the initial Mathematics category and original CKD article "Counting Numbers and Zero". It is marked unreviewed, has no external source records, and retains unknown redistribution licensing.
+- Added knowledge collection conventions and a test that validates all CKD documents under knowledge/.
+- CI runs triggered by the subsequent knowledge commits were still in progress or queued at the time of this update; do not infer their result from run 1.

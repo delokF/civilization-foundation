@@ -53,14 +53,42 @@ This register separates owner-approved decisions from proposals and unresolved q
 - **Reason:** No single provider, location, medium, or network can be the only copy.
 - **Consequence:** Bootstrap, integrity, migration, and restoration procedures are required.
 
+### D-007 — Minimal operating-system core
+
+- **Status:** Approved.
+- **Date:** 2026-12-19.
+- **Decision:** Civilization OS must have a deliberately small base system containing only what is necessary to boot, manage hardware and resources, provide essential system services, and expose a basic recovery/access environment.
+- **Reason:** The OS should remain usable on constrained and older hardware where supported.
+- **Consequences:** Keep the knowledge archive, desktop environment, AI, network services, and other optional capabilities outside the mandatory base image. Define measurable hardware and image-size profiles before claiming support.
+- **Limit:** “Run anywhere” is an aspiration; compatibility must be demonstrated on documented hardware and CPU architectures.
+
+### D-008 — Knowledge archive independent from OS image
+
+- **Status:** Approved.
+- **Date:** 2026-12-19.
+- **Decision:** Civilization Knowledge must be distributable and readable independently of Civilization OS. It must not be bundled into the minimum OS image by default.
+- **Reason:** The archive must remain accessible if the OS is unavailable, replaced, or incompatible with a device.
+- **Consequences:** Provide portable formats, independent readers/tools, external storage support, and documented bootstrap/verification procedures.
+
+### D-009 — Multiple access modes and optional services
+
+- **Status:** Approved.
+- **Date:** 2026-12-19.
+- **Decision:** Provide a command-line mode and a lightweight graphical mode. Optional services and subsystems must be independently disableable where technically practical.
+- **Reason:** Support devices with different capabilities, use cases, and resource budgets.
+- **Consequences:** Core workflows must not require a graphical session, network connectivity, or AI. Document dependencies and resource requirements for each optional component.
+
+### D-010 — Foundation v0.1 development stack
+
+- **Status:** Approved for the first prototype.
+- **Date:** 2026-12-19.
+- **Decision:** Use Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git for Civilization Foundation v0.1.
+- **Reason:** A small, inspectable, locally usable toolchain with low initial complexity.
+- **Consequences:** Keep the data exportable and avoid coupling the permanent archive to SQLite. Reassess individual technologies only through a documented decision based on implementation evidence.
+
 ## Proposed initial implementation baseline
 
-### P-001 — First prototype technology
-
-- **Status:** Proposed baseline, not an irrevocable platform decision.
-- **Proposal:** Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git for Civilization Foundation v0.1.
-- **Reason:** Small, inspectable, locally usable tools with low initial complexity.
-- **Awaiting:** Reassess if implementation evidence reveals portability or maintenance problems.
+No additional baseline proposal is currently recorded.
 
 ## Awaiting owner decision
 

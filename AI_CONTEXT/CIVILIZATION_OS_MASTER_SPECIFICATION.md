@@ -23,7 +23,7 @@ Civilization OS is not only a Linux distribution, application, website, encyclop
 5. Historical, scientific, cultural, and technical records.
 6. Practical, reviewed material supporting personal, community, and infrastructure resilience.
 7. Global and local distribution, replication, and preservation methods.
-8. Optional AI tools and documentation for building and training modest AI systems from available foundations.
+8. Documentation and educational resources explaining how artificial intelligence can be understood, designed, implemented, trained, evaluated, and maintained from available foundations. Civilization OS itself does not require or include a built-in AI subsystem.
 
 The software must serve the knowledge. The knowledge must not become trapped inside the software.
 
@@ -41,7 +41,7 @@ Design for normal connected use, intermittent connectivity, complete internet ou
 
 The intended reader may know nothing about a subject. Explanations must not assume understanding of basic mathematics, electricity, electronics, tools, computing, or specialist vocabulary. Define terms before relying on them.
 
-## 5. Eight conceptual systems
+## 5. Seven conceptual systems
 
 These are responsibility boundaries, not a requirement to create eight network services or repositories immediately.
 
@@ -51,7 +51,6 @@ These are responsibility boundaries, not a requirement to create eight network s
 | Civilization Platform | Catalog, search, resource manager, local storage, package management, installation, updates, import/export, synchronization, interfaces |
 | Civilization Knowledge | Structured encyclopedia, science, engineering, practical guides, references, knowledge graph |
 | Civilization History | Human history, prehistory, cultures, chronology, discoveries, primary sources, historical uncertainty |
-| Civilization AI | AI fundamentals, algorithms, datasets, model formats, training, evaluation, deployment, optional assistants |
 | Civilization Recovery | Resilient communities and restoration of essential services, infrastructure, production, maintenance, technical capabilities |
 | Civilization Network | Global archives, mirrors, replication, integrity checking, distribution, removable-media exchange |
 | Civilization Education | Curricula, prerequisite maps, lessons, exercises, assessments, instructor resources, localization |
@@ -69,9 +68,9 @@ The goal is broad compatibility with old, low-resource, and diverse hardware. �
 1. **Minimal Core:** boot integration, kernel, essential drivers, memory/process management, filesystems, basic services, recovery tools, and CLI access.
 2. **Optional Platform:** lightweight graphical environment, catalog and search clients, package management, networking, synchronization, and additional applications.
 3. **Independent Knowledge Archive:** separately distributed content and metadata packages that can be stored on internal or removable media and read from other operating systems.
-4. **Optional AI:** local or remote AI tools that can be installed or removed without affecting essential system and archive functions.
+4. **No built-in AI subsystem:** the OS and archive work without AI. Users may separately install independent tools, but these are outside the required architecture and cannot be dependencies of core functions.
 
-The system must support both command-line and lightweight graphical modes. Optional services and components should be independently disableable where practical. No core knowledge workflow may require a network connection, graphical desktop, or AI model.
+The system must support both command-line and lightweight graphical modes. Optional services and components should be independently disableable where practical. No core knowledge workflow may require a network connection, graphical desktop, or AI model. Civilization OS does not include a required AI runtime or assistant.
 
 ### 6.2 Kernel and implementation language
 
@@ -145,11 +144,11 @@ Content must be context-aware: climate, geography, local materials, infrastructu
 
 High-consequence material—especially medical, structural, electrical, chemical, and other safety-critical content—requires qualified review, clear limits, and appropriate referral to trained professionals. AI-generated material must never be labeled expert-reviewed without an actual review.
 
-## 10. AI: preserve the path, not only current models
+## 10. Artificial intelligence as a knowledge subject
 
-The AI domain must explain mathematical and computational prerequisites, data representation, algorithms, machine-learning concepts, neural networks, model architectures and formats, dataset creation and lawful use, training concepts, evaluation, reproducibility, bias, limitations, safety, constrained-hardware deployment, maintenance, and future research.
+The knowledge corpus must explain mathematical and computational prerequisites, data representation, algorithms, machine-learning concepts, neural networks, model architectures and formats, dataset creation and lawful use, training concepts, evaluation, reproducibility, bias, limitations, safety, constrained-hardware deployment, maintenance, and future research.
 
-The objective is not to promise recreation of a frontier model from primitive resources. Preserve a realistic ladder: simple algorithms and small models first, then progressively more capable systems as compute, data, expertise, and industrial capacity become available. AI remains optional; core knowledge access must work without it.
+The objective is not to promise recreation of a frontier model from primitive resources. Preserve a realistic ladder: simple algorithms and small models first, then progressively more capable systems as compute, data, expertise, and industrial capacity become available. AI is a subject to learn and a technology readers may independently build. It is not a required Civilization OS component; all core system and knowledge functions must work without it.
 
 ## 11. Global preservation and offline access
 
@@ -201,7 +200,7 @@ Knowledge packages must be exportable and readable without the application or or
 4. **Offline Ecosystem:** local search, offline viewer, removable-media workflows, bootstrap documentation.
 5. **Global Preservation Network:** independent replication, synchronization, archive verification, recovery tests.
 6. **Knowledge and Education:** curated collections, learning programs, regional adaptations, historical records.
-7. **Optional AI:** provider-neutral interfaces, local models, AI learning materials, evaluation.
+7. **AI knowledge collection:** source-grounded educational material on AI theory, implementation, datasets, training, evaluation, reproducibility, limitations, and constrained-hardware deployment. This is documentation and knowledge content, not an OS subsystem.
 8. **Civilization Core:** choose and integrate a mature OS base; bootable distribution, drivers, hardware compatibility, recovery environment.
 9. **Universal Distribution:** tested architecture targets, live media, external drives, alternative clients.
 10. **Global Archive and stewardship:** institutional partners, preservation agreements, physical archives, succession and maintenance.

@@ -32,3 +32,7 @@ jobs:
           --schemas-dir schemas/v0.1
       - name: Validate Civilization Knowledge collection
         run: python -m civilization_foundation.cli validate-collection --root knowledge --schemas-dir schemas/v0.1
+      - name: Build and inspect local resource catalog
+        run: |
+          civilization catalog scan --root knowledge --schemas-dir schemas/v0.1
+          civilization catalog list

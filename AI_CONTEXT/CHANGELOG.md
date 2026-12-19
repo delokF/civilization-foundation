@@ -24,3 +24,6 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Added automated tests for missing category references, duplicate resource IDs, and prerequisite cycles.
 - Added Collection Validation documentation and extended GitHub Actions to invoke the collection validator.
 - GitHub Actions run 15 passed dependency installation, the complete pytest suite, Basic Electricity validation, and knowledge collection validation.
+- Added the initial SQLite Resource Catalog using only the Python standard library. CKD files remain canonical; the catalog is a rebuildable local index.
+- Added catalog scan/list/show CLI commands, collection validation before atomic index replacement, SHA-256 snapshot recording, versioned SQLite initialization, and tests for idempotency, invalid collection safety, stale rows, and Unicode paths.
+- Documented the catalog and excluded its generated local database from Git.

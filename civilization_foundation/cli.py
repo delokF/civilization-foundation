@@ -55,6 +55,11 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
     listing.add_argument("--limit", type=int, default=100)
 
+    search = catalog_commands.add_parser("search", help="search indexed resource metadata")
+    search.add_argument("query")
+    search.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+    search.add_argument("--limit", type=int, default=100)
+
     show = catalog_commands.add_parser("show", help="show indexed resource metadata")
     show.add_argument("resource_id")
     show.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
@@ -110,6 +115,18 @@ def main(argv: list[str] | None = None) -> int:
                         f"{record.resource_id}\t{record.title}\t"
                         f"{record.resource_type}\t{record.language}\t"
                         f"{record.review_status}\t{record.relative_path}"
+                    )
+                return 0
+            if args.catalog_command == "search":
+                records = catalog.search_resources(args.query, args.limit)
+                if not records:
+                    print("No matching resources.")
+                    return 0
+                for record in records:
+                    print(
+                        f"{record.resource_id}\t{record.title}\t"
+                        f"{record.resource_type}\t{record.language}\t"
+                        f"{record.relative_path}"
                     )
                 return 0
             if args.catalog_command == "show":

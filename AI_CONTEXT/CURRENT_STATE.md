@@ -67,6 +67,10 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - No AI model, training pipeline, or AI service; a built-in AI subsystem is not part of the approved architecture.
 - Comprehensive Civilization Knowledge quality standard added at `docs/governance/knowledge-quality-standard.md`.
 - Initial Mathematics coverage map added at `knowledge/coverage/mathematics-coverage-map.md`, with broad topic inventory, prerequisite route, current gaps, and proposed first article sequence. It is explicitly a planning map, not completed knowledge content.
+- Added source records for Open University/TESS-India place-value material, Manitoba Grade 6 Mathematics support document, and NIST SI prefixes.
+- Added `knowledge/mathematics/arithmetic/numerals-place-value-decimal-system.ckd.json`, an original 20-exercise resource covering number/numeral/digit, base-ten place value, zero, decimal places, notation conventions, binary, hexadecimal, and SI-prefix connections. It is source-linked but remains unreviewed.
+- Attached Manitoba source provenance to the existing Counting Numbers and Zero draft; its review status remains unreviewed.
+- Updated the Mathematics coverage map to reflect actual repository drafts and the remaining scope gaps.
 - Contributor startup instructions and `knowledge/README.md` now require the quality standard, systematic coverage planning, and visible gap tracking.
 - AI clarified as a knowledge subject only: the encyclopedia is expected to explain how to understand and build AI systems, but Civilization OS/Foundation will not include a required AI runtime, assistant, model, or provider integration.
 
@@ -82,10 +86,10 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 ## Immediate next work
 
-1. Build a subject taxonomy and coverage matrix for Civilization Knowledge, beginning with foundational mathematics and its prerequisites; keep explicit gap and source-coverage registers.
-2. Expand the editorial workflow and machine-readable metadata so source checking, technical review, approval, uncertainty, and licensing are distinct states.
-3. Resolve proposal P-001 in `DECISIONS.md` before implementing the canonical portable archive layout.
-4. Continue source-grounded knowledge resources only after defining their scope, prerequisite map, and review requirements.
+1. Continue the foundational Mathematics sequence: compare/order whole numbers, then addition and subtraction, with separate scope, source records, worked examples, exercises, and solutions.
+2. Review both existing Mathematics drafts for mathematical correctness, terminology consistency, prerequisite accuracy, and source support; do not change review status until that review is actually completed.
+3. Expand the editorial workflow and machine-readable metadata so source checking, technical review, approval, uncertainty, and licensing are distinct states.
+4. Resolve proposal P-001 in `DECISIONS.md` before implementing the canonical portable archive layout.
 ## Accuracy rule
 
 Update this file only after checking the repository and running relevant commands. Record the branch and revision inspected. Never claim tests passed unless they were actually executed.

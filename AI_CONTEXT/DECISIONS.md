@@ -1,44 +1,82 @@
 # Architecture and Project Decisions
 
-This file records decisions that have been explicitly approved. Proposals are not decisions.
+This register separates owner-approved decisions from proposals and unresolved questions. An AI agent may recommend but must not silently approve a major decision.
 
-## Decision status
+## Status definitions
 
-- **Approved** — accepted by the project owner.
-- **Proposed** — under consideration.
-- **Awaiting owner decision** — cannot be finalized by an AI agent or contributor.
-- **Superseded** — replaced by a later decision; retain the historical record.
+- **Approved** — explicitly accepted by the project owner.
+- **Proposed** — recommendation awaiting discussion.
+- **Awaiting owner decision** — requires explicit owner approval.
+- **Superseded** — replaced by a later decision; retain history.
 
-## Approved decisions
+## Approved project principles
 
 ### D-001 — Modular, independently usable components
-- **Status:** Approved as a project principle.
-- **Decision:** Organize the project into components with documented boundaries and replaceable implementations.
+
+- **Status:** Approved.
+- **Decision:** Organize the ecosystem into documented, replaceable components.
 - **Reason:** Reduce coupling and improve long-term maintainability.
-- **Consequences:** Interfaces and dependencies must be documented.
+- **Consequence:** Interfaces, dependencies, and failure behavior must be documented.
 
 ### D-002 — Knowledge must not depend on the main application
-- **Status:** Approved as a project principle.
-- **Decision:** Core knowledge must be exportable and readable using ordinary tools.
-- **Reason:** Long-term access must survive software and platform changes.
-- **Consequences:** Human-readable source formats and documented exports are required.
+
+- **Status:** Approved.
+- **Decision:** Core knowledge must be exportable and readable with ordinary tools.
+- **Reason:** Access must survive application and platform changes.
+- **Consequence:** Human-readable source formats and documented exports are required.
 
 ### D-003 — AI is optional
-- **Status:** Approved as a project principle.
-- **Decision:** No essential knowledge-access workflow may require a specific AI provider.
+
+- **Status:** Approved.
+- **Decision:** Essential knowledge access must not require a particular AI provider or model.
 - **Reason:** Preserve independence and availability.
-- **Consequences:** AI integrations must be replaceable adapters.
+- **Consequence:** AI integrations are replaceable optional adapters.
+
+### D-004 — Build the knowledge foundation before custom OS engineering
+
+- **Status:** Approved direction.
+- **Decision:** First deliver a working resource/catalog/knowledge foundation; defer custom kernel and bootloader work.
+- **Reason:** The knowledge archive must outlive any particular OS implementation.
+- **Consequence:** The first milestone focuses on schemas, catalog, categories, learning paths, provenance, integrity, and tests.
+
+### D-005 — Beginner-to-advanced knowledge with alternatives
+
+- **Status:** Approved project requirement.
+- **Decision:** Knowledge must support readers with no assumed prior subject knowledge and include alternative approaches where conditions and resources differ.
+- **Reason:** The system must remain useful to people with limited education, tools, materials, and infrastructure.
+- **Consequence:** Prerequisites, definitions, verification, limitations, and alternatives are core content concerns.
+
+### D-006 — Resilient multi-layer preservation
+
+- **Status:** Approved project requirement.
+- **Decision:** Plan for independent online, institutional, local, removable-media, and physical/printed copies.
+- **Reason:** No single provider, location, medium, or network can be the only copy.
+- **Consequence:** Bootstrap, integrity, migration, and restoration procedures are required.
+
+## Proposed initial implementation baseline
+
+### P-001 — First prototype technology
+
+- **Status:** Proposed baseline, not an irrevocable platform decision.
+- **Proposal:** Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git for Civilization Foundation v0.1.
+- **Reason:** Small, inspectable, locally usable tools with low initial complexity.
+- **Awaiting:** Reassess if implementation evidence reveals portability or maintenance problems.
 
 ## Awaiting owner decision
 
-- Software, documentation, and content licensing strategy.
-- Initial programming languages and frameworks.
-- Database and indexing strategy.
-- Canonical knowledge package format.
-- Synchronization and conflict-resolution protocol.
-- Identity and access-control model.
-- Release and long-term archival policy.
+- Licensing strategy for software, documentation, datasets, and contributed resources.
+- Long-term governance and contribution/review authority.
+- Canonical CKD package structure and versioning policy.
+- Category identifier and localization policy.
+- Long-term database/indexing strategy beyond the first prototype.
+- Package signing and key custody model.
+- Synchronization protocol and conflict-resolution policy.
+- Archive node admission and trust model.
+- Identity and access-control requirements, if any.
+- Base operating system and boot strategy.
+- Supported hardware profiles and release cadence.
+- Long-term domain, hosting, and organizational stewardship.
 
-## Decision record template
+## Decision record requirements
 
-Use `templates/decision-template.md` for each new decision. Add approved decisions here with a unique identifier and link to supporting detail if needed.
+For every major decision, record identifier, date, status, context, options considered, evidence, decision, rationale, consequences, migration impact, and review trigger. Use the decision template.

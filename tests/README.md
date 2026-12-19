@@ -29,6 +29,7 @@ Exercise the catalog manually from the repository root:
 python -m pip install -e ".[dev]"
 civilization catalog scan --root knowledge --schemas-dir schemas/v0.1
 civilization catalog list
+civilization catalog search counting
 civilization catalog show cf:knowledge:mathematics:counting-numbers-and-zero
 ```
 
@@ -49,5 +50,5 @@ not contain the resource files and is not digitally signed.
 The default local database is `.civilization/catalog.sqlite3`; it is generated data
 and is excluded from version control.
 
-Additional catalog tests cover manifest export/restore, digest mismatch detection,
+Additional catalog tests cover Unicode-aware metadata search, manifest export/restore, digest mismatch detection,
 unsafe manifest paths, stale-index rejection, and the CLI export/restore commands.

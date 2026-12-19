@@ -74,12 +74,19 @@ python -m civilization_foundation.cli validate \
 
 See [Validation Engine documentation](docs/architecture/VALIDATION_ENGINE.md) and [current project state](AI_CONTEXT/CURRENT_STATE.md) for implementation status and known limitations.
 
+## Civilization Knowledge
+
+The first original Mathematics draft is [Counting Numbers and Zero](knowledge/mathematics/arithmetic/counting-numbers-and-zero.ckd.json). It is intentionally marked unreviewed, and its redistribution license is unknown. Knowledge files remain portable JSON/Markdown documents rather than being stored only in the application database.
+
+See [knowledge collection conventions](knowledge/README.md).
+
 ## Repository map
 
 - `AI_CONTEXT/` — mandatory instructions, master specification, implementation plan, current state, decisions, and roadmap for every human and AI contributor.
 - `civilization_foundation/` — Python package and local validation tools.
 - `components/` — future modular implementation domains.
 - `docs/` — architecture, governance, editorial, safety, and technical documentation.
+- `knowledge/` — portable CKD resources and taxonomy records.
 - `schemas/` — machine-readable data contracts.
 - `tests/` — automated validation and quality checks.
 - `examples/` — original demonstration resources.
@@ -88,7 +95,7 @@ Start with `AI_CONTEXT/START_HERE.md`. The complete mission and target architect
 
 ## Current status
 
-**Stage:** Initial executable validation component; Resource Catalog and complete knowledge corpus are not yet implemented.
+**Stage:** Initial executable validation component and first unreviewed Mathematics knowledge draft; Resource Catalog and complete knowledge corpus are not yet implemented.
 
 A production catalog, complete encyclopedia, bootable OS, global archive network, or AI system is not yet claimed. The implementation status is tracked in `AI_CONTEXT/CURRENT_STATE.md`.
 

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilization.foundation/schemas/v0.1/source.schema.json",
+  "title": "Civilization Source Record v0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "source_type",
+    "title",
+    "rights_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stable_locator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "accessed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "rights_status": {
+      "enum": [
+        "known",
+        "unknown",
+        "restricted",
+        "public_domain",
+        "not_applicable"
+      ]
+    },
+    "license_identifier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attribution_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evidence_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieval_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

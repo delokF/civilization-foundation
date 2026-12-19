@@ -24,6 +24,9 @@ civilization catalog scan \
 # List indexed resources.
 civilization catalog list --database .civilization/catalog.sqlite3
 
+# Search indexed metadata (Unicode-aware case-insensitive substring match).
+civilization catalog search counting --database .civilization/catalog.sqlite3
+
 # Show one resource's indexed metadata.
 civilization catalog show \
   cf:knowledge:mathematics:counting-numbers-and-zero \
@@ -75,7 +78,7 @@ The manifest inventories CKD files only. It does not package or hash category, s
 
 - Only CKD JSON documents are indexed.
 - One scan represents one selected collection root per database.
-- Search, categories as query filters, sources as first-class records, and learning-path queries are not yet implemented.
+- Search is a simple linear scan over indexed metadata; full-text indexing and category/source/learning-path-specific filters are not yet implemented.
 - Full archive packaging, all-file manifests, and independent database backup/restore workflows remain future work.
 - SHA-256 values are checked during manifest restore; a standalone verify command and manifests for non-CKD collection files are not yet implemented.
 - The database schema is an initial implementation contract, not a permanent public API.

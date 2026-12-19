@@ -32,9 +32,10 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Previously confirmed all five schema files and the Basic Electricity example are valid JSON and the CKD schema's relative reference points to the resource schema.
 - Python modules were syntax-checked locally.
 - An isolated smoke test using a minimal Draft 2020-12 schema pair confirmed local relative reference resolution and nested validation errors.
-- GitHub Actions run 1 completed successfully: dependency installation, pytest, and CLI validation of the Basic Electricity example all passed at commit `b56421d1af3a6c89f72c679268259de7a640a2ae`.
-- GitHub Actions runs for the first Mathematics draft also completed successfully, including the test that validates all CKD documents in the knowledge directory.
-- The collection validator and its cycle/reference tests have been added to CI. The latest workflow run that also invokes the collection CLI must complete successfully before that CLI step is declared verified.
+- GitHub Actions run 1 passed dependency installation, pytest, and Basic Electricity CLI validation.
+- GitHub Actions run 13 passed the full pytest suite, Basic Electricity validation, and Civilization Knowledge collection validation.
+- GitHub Actions run 15 also passed all steps after the collection CLI error-handling update.
+- Run 15: https://github.com/delokF/civilization-foundation/actions/runs/50456656392
 - No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
@@ -61,12 +62,11 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 ## Immediate next work
 
-1. Verify the latest CI run, including the collection CLI step.
-2. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
-3. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
-4. Implement the local SQLite Resource Catalog.
-5. Implement SHA-256 integrity generation and verification.
-6. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
+1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
+2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
+3. Implement the local SQLite Resource Catalog.
+4. Implement SHA-256 integrity generation and verification.
+5. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 
 ## Accuracy rule
 

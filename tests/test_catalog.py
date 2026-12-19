@@ -110,6 +110,9 @@ def test_catalog_cli_scan_list_and_show(tmp_path: Path, capsys: pytest.CaptureFi
     assert main(["catalog", "list", "--database", str(database)]) == 0
     assert "Counting Numbers and Zero" in capsys.readouterr().out
 
+    assert main(["catalog", "search", "COUNTING", "--database", str(database)]) == 0
+    assert "Counting Numbers and Zero" in capsys.readouterr().out
+
     assert main([
         "catalog", "show",
         "cf:knowledge:mathematics:counting-numbers-and-zero",
@@ -207,3 +210,21 @@ def test_export_rejects_stale_catalog_after_source_changes(tmp_path: Path) -> No
 
     with pytest.raises(CatalogError, match="changed since the last catalog scan"):
         catalog.export_manifest(root, tmp_path / "manifest.json")
+
+def test_search_is_unicode_casefolded_and_matches_metadata(tmp_path: Path) -> None:
+    root = make_collection(tmp_path / "knowledge", unicode_directory=True)
+    catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
+    catalog.scan(root, SCHEMAS)
+
+    assert len(catalog.search_resources("COUNTING")) == 1
+    assert len(catalog.search_resources("数学")) == 1
+    assert len(catalog.search_resources("science.mathematics.arithmetic")) == 1
+    assert catalog.search_resources("not present") == []
+
+
+def test_search_rejects_empty_query_and_nonpositive_limit(tmp_path: Path) -> None:
+    catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
+    with pytest.raises(CatalogError, match="must not be empty"):
+        catalog.search_resources("   ")
+    with pytest.raises(CatalogError, match="positive integer"):
+        catalog.search_resources("numbers", 0)

@@ -130,3 +130,60 @@ def test_newer_database_schema_is_rejected_without_modification(tmp_path: Path) 
     connection = sqlite3.connect(database)
     assert connection.execute("PRAGMA user_version").fetchone()[0] == 99
     connection.close()
+
+def test_manifest_export_and_restore_rebuild_catalog(tmp_path: Path) -> None:
+    root = make_collection(tmp_path / "knowledge")
+    source_catalog = ResourceCatalog(tmp_path / "source.sqlite3")
+    restored_catalog = ResourceCatalog(tmp_path / "restored.sqlite3")
+    source_catalog.scan(root, SCHEMAS)
+    manifest = tmp_path / "portable-manifest.json"
+
+    assert source_catalog.export_manifest(root, manifest) == 1
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    assert payload["format"] == "civilization-resource-catalog"
+    assert payload["resource_count"] == 1
+    assert payload["resources"][0]["sha256"] == source_catalog.list_resources()[0].sha256
+
+    assert restored_catalog.restore_manifest(manifest, root, SCHEMAS) == 1
+    assert restored_catalog.list_resources() == source_catalog.list_resources()
+
+
+def test_manifest_restore_rejects_modified_source_file(tmp_path: Path) -> None:
+    root = make_collection(tmp_path / "knowledge")
+    catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
+    catalog.scan(root, SCHEMAS)
+    manifest = tmp_path / "manifest.json"
+    catalog.export_manifest(root, manifest)
+    before = catalog.list_resources()
+
+    resource_file = root / "mathematics" / "numbers.ckd.json"
+    resource_file.write_text(resource_file.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+
+    with pytest.raises(CatalogError, match="Integrity check failed"):
+        catalog.restore_manifest(manifest, root, SCHEMAS)
+    assert catalog.list_resources() == before
+
+
+def test_manifest_restore_rejects_unsafe_paths(tmp_path: Path) -> None:
+    root = make_collection(tmp_path / "knowledge")
+    catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
+    catalog.scan(root, SCHEMAS)
+    manifest = tmp_path / "manifest.json"
+    catalog.export_manifest(root, manifest)
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    payload["resources"][0]["path"] = "../outside.ckd.json"
+    manifest.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(CatalogError, match="Unsafe resource path"):
+        catalog.restore_manifest(manifest, root, SCHEMAS)
+
+
+def test_export_rejects_stale_catalog_after_source_changes(tmp_path: Path) -> None:
+    root = make_collection(tmp_path / "knowledge")
+    catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
+    catalog.scan(root, SCHEMAS)
+    source = root / "mathematics" / "numbers.ckd.json"
+    source.write_text(source.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+
+    with pytest.raises(CatalogError, match="changed since the last catalog scan"):
+        catalog.export_manifest(root, tmp_path / "manifest.json")

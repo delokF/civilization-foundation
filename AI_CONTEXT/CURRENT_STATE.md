@@ -33,6 +33,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/search/show/export/verify/restore behavior, manifest tampering and unsafe-path rejection, and rejection of newer unsupported database versions.
 - Portable CKD inventory manifest export, non-mutating verification, and restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
 - Unicode-aware case-insensitive substring search over indexed metadata.
+- Collection validation now loads and meta-validates the schema registry once per run and reuses it for all resource, category, source, and learning-path documents.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
 
 ## Validation performed
@@ -48,6 +49,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Catalog implementation commit `2723b17428860b23f7513120da9a79fa7ef9d385` passed GitHub Actions run 50457228780: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.
 - Manifest export/restore commit `77805f90d235ae4414cc070958d547231717c829` passed GitHub Actions run 50457580372, including catalog manifest export and restore into a separate SQLite database.
 - Catalog search and non-mutating manifest verification commit `4c6c64118ae8a198b5335bc12b2a9aa0ce0cfe46` passed GitHub Actions run 50457849136, including the full pytest suite and end-to-end catalog search, verification, and restore.
+- Schema-registry reuse commit `9f93baa163623abff2706010c7d29f72ebb84d65` passed GitHub Actions run 50458055955, including the full pytest suite, CKD validation, collection validation, and catalog workflow.
 - No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
@@ -77,9 +79,8 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
 2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
 3. Optimize collection validation so large archives do not reload schema sets for every document.
-4. Extend integrity manifests beyond CKD files to all required collection assets; distinguish integrity from authenticity and editorial correctness.
-5. Design full archive packaging/import/export and test clean restore from a copied archive.
-6. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
+3. Design full archive packaging/import/export and test clean restore from a copied archive.
+4. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 
 ## Accuracy rule
 

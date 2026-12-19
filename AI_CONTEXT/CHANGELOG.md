@@ -38,3 +38,4 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - GitHub Actions run 50458055955 passed the full test suite and end-to-end catalog workflow after the validation optimization.
 - Added whole-collection integrity manifests covering every regular file under the selected knowledge root, including CKD, category, source, learning-path, and other files. Verification checks exact inventory, safe relative paths, sizes, and SHA-256; symbolic links and non-regular files are rejected.
 - Added integrity CLI commands, tests for content changes and inventory changes, and CI create/verify steps. Run 50458219549 passed all 33 tests and verified all 3 files in the current knowledge collection.
+- Recorded proposal P-001 for an ordinary directory-based portable archive layout. It remains unapproved pending the project owner's decision; no archive package format has been silently selected.

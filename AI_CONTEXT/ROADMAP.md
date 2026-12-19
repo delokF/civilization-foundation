@@ -1,57 +1,108 @@
-# Roadmap
+# Civilization Development Roadmap
 
-This roadmap is a planning baseline, not a claim that work has been completed. Priorities may change through recorded decisions.
+This roadmap translates the long-term Civilization OS goal into staged, testable work. It is a plan, not an implementation report. The sequence prioritizes knowledge survival before custom OS engineering.
 
-## Phase 0 — Foundation and governance
+## Phase 0 — Foundation, mission, and governance
 
-- [x] Define mission and core principles.
-- [x] Establish AI-agnostic contributor instructions.
-- [ ] Review and approve governance and licensing.
-- [ ] Define contribution and review process.
-- [ ] Establish initial decision-making process.
+- [x] Create initial repository and project context.
+- [x] Record long-term mission and conceptual system domains.
+- [ ] Owner review of governance, licensing, contribution, and decision processes.
+- [ ] Establish review roles for high-consequence knowledge.
 
-## Phase 1 — Architecture and specifications
+## Phase 1 — Civilization Foundation v0.1
 
-- [ ] Evaluate technology options against portability and offline requirements.
-- [ ] Define component contracts and dependency rules.
-- [ ] Define knowledge document and resource metadata schemas.
-- [ ] Define versioning and compatibility policy.
-- [ ] Define integrity and provenance model.
+- [ ] Inspect and clean the existing repository scaffold.
+- [ ] Define CKD v0.1 and versioning/compatibility policy.
+- [ ] Define resource metadata and source/license/provenance records.
+- [ ] Define extensible category taxonomy.
+- [ ] Define Learning Path schema and prerequisite relationships.
+- [ ] Implement schema validation and automated tests.
+- [ ] Implement local Resource Catalog prototype (Python + SQLite baseline).
+- [ ] Implement SHA-256 integrity generation and verification.
+- [ ] Implement import/export to documented portable files.
+- [ ] Create one original Basic Electricity demonstration learning resource.
+- [ ] Verify clean checkout, offline operation, export, and restore.
 
-## Phase 2 — Minimal core
+**Exit condition:** another contributor can clone the project, run documented tests, create and validate a resource, search/list it locally, export it, and verify its integrity.
 
-- [ ] Implement schema validation.
-- [ ] Implement content packaging and manifest generation.
-- [ ] Implement integrity verification.
-- [ ] Provide command-line inspection and validation tools.
-- [ ] Add automated tests and CI.
+## Phase 2 — Civilization Knowledge Infrastructure
 
-## Phase 3 — Knowledge system
+- [ ] Expand CKD for articles, practical guides, references, diagrams, datasets, and media.
+- [ ] Build prerequisite and cross-reference graphs.
+- [ ] Add evidence, review, uncertainty, and correction workflows.
+- [ ] Add multilingual content and translation relationships.
+- [ ] Establish editorial review and source-quality practices.
+- [ ] Create foundational learning maps across mathematics and natural sciences.
 
-- [ ] Establish editorial workflow.
-- [ ] Build source and provenance management.
-- [ ] Create initial reviewed knowledge collections.
-- [ ] Implement search and navigation.
-- [ ] Establish export formats.
+## Phase 3 — Resource Manager
 
-## Phase 4 — Education and applications
+- [ ] Versioned resource packages and manifests.
+- [ ] Local storage and catalog indexing.
+- [ ] Import/export and removable-media workflows.
+- [ ] Integrity audits and recovery from known-good copies.
+- [ ] License-aware resource handling.
+- [ ] Migration between schema and package versions.
 
-- [ ] Define curriculum and lesson formats.
-- [ ] Build learning and assessment workflows.
-- [ ] Develop offline-capable user interfaces.
-- [ ] Add accessibility and localization.
+## Phase 4 — Offline Ecosystem
 
-## Phase 5 — Distribution and resilience
+- [ ] Fully local catalog and search.
+- [ ] Independent lightweight viewers for knowledge files.
+- [ ] Offline documentation and bootstrap instructions.
+- [ ] External drive and removable-media support.
+- [ ] Low-resource terminal and graphical clients.
+- [ ] Demonstrate operation with network access disabled.
 
-- [ ] Define synchronization and conflict resolution.
-- [ ] Implement independent mirrors.
-- [ ] Create offline distribution packages.
-- [ ] Test restoration from archived copies.
-- [ ] Document preservation and recovery procedures.
+## Phase 5 — Global Preservation Network
 
-## Phase 6 — Optional AI integrations
+- [ ] Define archive node roles and trust model.
+- [ ] Define synchronization, conflict resolution, and anti-corruption safeguards.
+- [ ] Implement independently administered mirrors.
+- [ ] Create archive manifests and periodic integrity audits.
+- [ ] Test restoration after simulated node/media loss.
+- [ ] Develop printed and physical archive procedures.
 
-- [ ] Define provider-neutral AI interfaces.
-- [ ] Add source-grounded assistance.
-- [ ] Add human review and evaluation workflows.
-- [ ] Ensure all core workflows remain usable without AI.
+## Phase 6 — Knowledge, History, and Education collections
+
+- [ ] Build subject taxonomy and knowledge dependency maps.
+- [ ] Curate science, engineering, health, agriculture, ecology, and infrastructure knowledge.
+- [ ] Develop detailed, source-grounded human history collections.
+- [ ] Create beginner-to-advanced curricula and assessments.
+- [ ] Add regional adaptations and language coverage.
+- [ ] Establish expert review for high-consequence materials.
+
+## Phase 7 — Civilization AI
+
+- [ ] Document the path from algorithms and mathematics to machine learning.
+- [ ] Preserve lawful, documented datasets and reproducible training examples.
+- [ ] Develop provider-neutral AI interfaces.
+- [ ] Evaluate small local models for constrained hardware.
+- [ ] Add source-grounded assistance and human review.
+- [ ] Keep all essential knowledge functions available without AI.
+
+## Phase 8 — Civilization Core / OS
+
+- [ ] Evaluate mature OS foundations and boot approaches.
+- [ ] Define minimum hardware profiles and support policy.
+- [ ] Build a recovery-focused bootable environment.
+- [ ] Integrate local catalog, viewer, search, and removable-media tools.
+- [ ] Test drivers, filesystems, and hardware compatibility.
+- [ ] Preserve reproducible build instructions and toolchains.
+
+## Phase 9 — Universal distribution
+
+- [ ] Validate x86_64, ARM64, and RISC-V support where feasible.
+- [ ] Produce live and removable-media distributions.
+- [ ] Provide terminal, lightweight desktop, and alternative clients.
+- [ ] Test on documented real hardware profiles.
+
+## Phase 10 — Global archive and succession
+
+- [ ] Build partnerships with independent libraries, universities, archives, and communities.
+- [ ] Establish geographically and institutionally diverse replicas.
+- [ ] Create physical and printed archives.
+- [ ] Document stewardship, governance succession, and long-term maintenance.
+- [ ] Conduct recurring restoration and preservation exercises.
+
+## Priority rule
+
+When in doubt, prioritize portable knowledge, independent readability, integrity, provenance, and reproducible recovery over visual polish, cloud features, or custom low-level OS work.

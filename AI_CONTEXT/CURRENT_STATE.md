@@ -66,6 +66,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - No complete encyclopedia, history archive, or curriculum corpus.
 - No AI model, training pipeline, or AI service; a built-in AI subsystem is not part of the approved architecture.
 - Comprehensive Civilization Knowledge quality standard added at `docs/governance/knowledge-quality-standard.md`.
+- Initial Mathematics coverage map added at `knowledge/coverage/mathematics-coverage-map.md`, with broad topic inventory, prerequisite route, current gaps, and proposed first article sequence. It is explicitly a planning map, not completed knowledge content.
 - Contributor startup instructions and `knowledge/README.md` now require the quality standard, systematic coverage planning, and visible gap tracking.
 - AI clarified as a knowledge subject only: the encyclopedia is expected to explain how to understand and build AI systems, but Civilization OS/Foundation will not include a required AI runtime, assistant, model, or provider integration.
 

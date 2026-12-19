@@ -28,3 +28,4 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Added catalog scan/list/show CLI commands, collection validation before atomic index replacement, SHA-256 snapshot recording, versioned SQLite initialization, and tests for idempotency, invalid collection safety, stale rows, and Unicode paths.
 - Documented the catalog and excluded its generated local database from Git.
 - GitHub Actions run 50457228780 passed on the catalog CLI and compatibility-test commit: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.
+- Extended GitHub Actions to build and inspect the local SQLite catalog from the repository's real knowledge collection. Run 50457273237 passed all workflow steps, including the catalog scan/list.

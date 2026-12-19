@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1",
+  "id": "science.mathematics.arithmetic",
+  "labels": {
+    "en": "Mathematics — Arithmetic"
+  },
+  "descriptions": {
+    "en": "Foundational number concepts and operations, including counting, whole numbers, integers, and elementary arithmetic."
+  },
+  "parent_ids": [],
+  "aliases": [
+    "arithmetic",
+    "basic mathematics"
+  ],
+  "status": "active"
+}

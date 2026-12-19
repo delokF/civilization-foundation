@@ -21,7 +21,7 @@ Preserve humanity's knowledge and the means to access, understand, verify, teach
 - Historical, scientific, cultural, and technical records.
 - Practical resilience and recovery knowledge.
 - Independent global, local, and physical preservation.
-- Optional AI tools and educational material about AI.
+- Educational material explaining how artificial intelligence works and how people can build AI systems from first principles. AI is a subject in the knowledge corpus, not a required subsystem of Civilization OS.
 
 ## What the project is not
 

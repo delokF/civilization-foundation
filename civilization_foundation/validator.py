@@ -80,6 +80,29 @@ def load_schema_registry(
     return schemas, Registry().with_resources(resources)
 
 
+def _validate_instance(
+    document: dict[str, Any],
+    schema: dict[str, Any],
+    registry: Registry,
+) -> list[ValidationIssue]:
+    return _validate_instance(document, schema, registry)
+
+
+def validate_data(
+    document: dict[str, Any],
+    schema_name: str,
+    schemas: dict[str, dict[str, Any]],
+    registry: Registry,
+) -> list[ValidationIssue]:
+    """Validate an already-read JSON object using a previously loaded schema registry."""
+    if not isinstance(document, dict):
+        raise DocumentReadError("JSON document must contain an object at its root.")
+    schema = schemas.get(schema_name)
+    if schema is None:
+        raise ValidationSetupError(f"Schema '{schema_name}' is not present in the loaded schema registry.")
+    return _validate_instance(document, schema, registry)
+
+
 def validate_document(
     document_path: str | Path,
     schema_path: str | Path,

@@ -85,8 +85,21 @@ def _validate_instance(
     schema: dict[str, Any],
     registry: Registry,
 ) -> list[ValidationIssue]:
-    return _validate_instance(document, schema, registry)
-
+    validator = Draft202012Validator(
+        schema,
+        registry=registry,
+        format_checker=FormatChecker(),
+    )
+    issues = [
+        ValidationIssue(
+            instance_path="/" + "/".join(str(part) for part in error.absolute_path)
+            if error.absolute_path else "",
+            message=error.message,
+            schema_path="/" + "/".join(str(part) for part in error.absolute_schema_path),
+        )
+        for error in validator.iter_errors(document)
+    ]
+    return sorted(issues)
 
 def validate_data(
     document: dict[str, Any],
@@ -124,18 +137,4 @@ def validate_document(
             f"Schema '{schema_file.name}' is not present in schema directory '{Path(schemas_dir)}'."
         )
 
-    validator = Draft202012Validator(
-        schema,
-        registry=registry,
-        format_checker=FormatChecker(),
-    )
-    issues = [
-        ValidationIssue(
-            instance_path="/" + "/".join(str(part) for part in error.absolute_path)
-            if error.absolute_path else "",
-            message=error.message,
-            schema_path="/" + "/".join(str(part) for part in error.absolute_schema_path),
-        )
-        for error in validator.iter_errors(document)
-    ]
-    return sorted(issues)
+    return _validate_instance(document, schema, registry)

@@ -37,7 +37,7 @@ These are conceptual responsibility boundaries. They do not require separate ser
 
 ## First deliverable: Civilization Foundation v0.1
 
-We will not begin by writing a custom kernel. The first working result is a portable knowledge-data and catalog foundation:
+The first working result is a portable knowledge-data and catalog foundation, not a custom kernel:
 
 - Resource Catalog;
 - Civilization Knowledge Document (CKD) schema;
@@ -52,19 +52,43 @@ The approved initial prototype stack is Python, SQLite, JSON Schema Draft 2020-1
 
 The long-term Civilization OS direction is a minimal base image with optional layers, CLI and lightweight GUI modes, independently disableable optional services, and a knowledge archive distributed separately from the OS. A custom kernel is a long-term research direction; its language and architecture have not been selected.
 
+## Initial implementation
+
+The first executable component is the Python Validation Engine. It validates JSON documents against local versioned schemas and resolves local relative schema references without network access.
+
+Install development dependencies and run tests:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+Validate the demonstration CKD:
+
+```bash
+python -m civilization_foundation.cli validate \
+  --document examples/basic-electricity-intro.ckd.json \
+  --schema schemas/v0.1/ckd.schema.json \
+  --schemas-dir schemas/v0.1
+```
+
+See [Validation Engine documentation](docs/architecture/VALIDATION_ENGINE.md) and [current project state](AI_CONTEXT/CURRENT_STATE.md) for implementation status and known limitations.
+
 ## Repository map
 
 - `AI_CONTEXT/` — mandatory instructions, master specification, implementation plan, current state, decisions, and roadmap for every human and AI contributor.
+- `civilization_foundation/` — Python package and local validation tools.
 - `components/` — future modular implementation domains.
 - `docs/` — architecture, governance, editorial, safety, and technical documentation.
 - `schemas/` — machine-readable data contracts.
 - `tests/` — automated validation and quality checks.
+- `examples/` — original demonstration resources.
 
 Start with `AI_CONTEXT/START_HERE.md`. The complete mission and target architecture are in `AI_CONTEXT/CIVILIZATION_OS_MASTER_SPECIFICATION.md`.
 
 ## Current status
 
-**Stage:** Initial foundation and specification.
+**Stage:** Initial executable validation component; Resource Catalog and complete knowledge corpus are not yet implemented.
 
 A production catalog, complete encyclopedia, bootable OS, global archive network, or AI system is not yet claimed. The implementation status is tracked in `AI_CONTEXT/CURRENT_STATE.md`.
 

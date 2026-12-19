@@ -1,51 +1,73 @@
 # Architecture
 
-**Status:** Initial architectural direction. Detailed interfaces remain subject to review.
+**Status:** Conceptual architecture and constraints. Implementation interfaces and technology choices are not all finalized.  
+**Authoritative broader specification:** `CIVILIZATION_OS_MASTER_SPECIFICATION.md`.
 
 ## 1. Architectural goals
 
-The system should be modular, portable, inspectable, resilient, and usable offline. Components should communicate through documented interfaces and exchange data in documented formats.
+Civilization OS must be modular, portable, inspectable, resilient, usable offline, and maintainable across generations. Software is a means of accessing and maintaining knowledge, not the only container in which knowledge can exist.
 
-## 2. Conceptual layers
+## 2. Eight system domains
 
-1. **Knowledge layer:** content, references, metadata, taxonomies, and educational structures.
-2. **Storage layer:** local files, databases, indexes, archives, and integrity manifests.
-3. **Core services:** validation, identity where needed, search interfaces, import/export, and version management.
-4. **Distribution layer:** packages, mirrors, synchronization, and removable-media workflows.
-5. **Application layer:** desktop, web, mobile, and command-line interfaces.
-6. **Optional intelligence layer:** AI-assisted search, summarization, translation, and tutoring.
+1. **Civilization Core** — boot process, operating-system base, kernel integration, drivers, filesystems, device support, system services, and recovery environment.
+2. **Civilization Platform** — catalog, search, resource manager, storage, package management, installation, updates, import/export, synchronization, and user interfaces.
+3. **Civilization Knowledge** — structured encyclopedia, scientific and technical knowledge, practical guides, references, and knowledge graph.
+4. **Civilization History** — human history, prehistory, cultures, chronology, discoveries, primary sources, and historical uncertainty.
+5. **Civilization AI** — AI fundamentals, algorithms, datasets, model formats, training, evaluation, and optional AI assistants.
+6. **Civilization Recovery** — resilience and restoration of essential community services, infrastructure, production, repair, and technical capability.
+7. **Civilization Network** — global archives, mirrors, replication, integrity checking, distribution, and removable-media exchange.
+8. **Civilization Education** — curricula, prerequisite graphs, lessons, exercises, assessments, and localization.
 
-These are conceptual boundaries, not a mandate to create separate network services.
+These are responsibility boundaries, not a requirement to create separate services, processes, or repositories immediately.
 
-## 3. Components
+## 3. Conceptual layers
 
-- `core`: shared contracts, metadata rules, validation, and common utilities.
-- `platform`: user-facing applications and offline experience.
-- `knowledge`: structured encyclopedic content and subject collections.
-- `history`: historical records and source collections.
-- `ai`: optional adapters and AI-assisted workflows.
-- `education`: curricula, lessons, exercises, and assessment.
-- `recovery`: reviewed material concerning resilient infrastructure and community recovery.
-- `network`: replication, synchronization, and distribution.
+- Content and knowledge: documents, references, metadata, taxonomies, learning paths, provenance.
+- Storage and packaging: files, catalog database, indexes, archives, integrity manifests.
+- Core tools: validation, catalog operations, import/export, search contracts, version handling, integrity verification.
+- Distribution and preservation: offline packages, removable media, mirrors, synchronization, restoration.
+- Applications: terminal, lightweight desktop, web, and mobile clients.
+- Operating-system distribution: bootable environment and hardware integration, developed after the portable knowledge foundation.
+- Optional AI: replaceable integrations for discovery, explanation, translation, and tutoring.
 
-## 4. Independence requirements
+## 4. Dependency direction
 
-- Knowledge files must remain readable with ordinary tools.
-- Core content must not require a proprietary application or online API.
-- AI integrations must be replaceable and optional.
-- Components must document their inputs, outputs, dependencies, and failure behavior.
-- Export must not require the original database or service to remain operational.
+Prefer dependencies flowing from user interfaces toward stable domain contracts and data formats. Knowledge files must not depend on the UI, a database, a cloud API, or an AI provider.
 
-## 5. Data and interface principles
+A failure in AI, network synchronization, or a graphical client must not make local knowledge unreadable. The catalog must support export to documented files. Avoid turning a small local prototype into unnecessary distributed services.
 
-Prefer stable, documented formats such as UTF-8 text, Markdown, JSON, CSV, and other established formats where appropriate. Select formats based on the content and preservation requirements; do not force every data type into one format.
+## 5. Portability and OS strategy
 
-Every machine-readable schema must define its versioning and validation approach. Interfaces must document compatibility expectations and error behavior.
+The long-term goal is a bootable Civilization OS on multiple hardware families where feasible. Do not interpret “any hardware” as a guarantee. Define support through documented hardware profiles and actual tests.
 
-## 6. Security and resilience
+Do not begin by writing a custom kernel. Evaluate mature OS foundations and boot technologies when the knowledge platform is mature enough to justify OS integration. Preserve the ability to use the knowledge corpus on existing operating systems and ordinary tools.
 
-Use least privilege, explicit trust boundaries, dependency review, integrity checks, and safe defaults. Do not store secrets in source control. Replication must not silently overwrite newer or verified data.
+Candidate targets include x86_64, ARM64, and RISC-V; each requires independent feasibility and hardware validation.
 
-## 7. Decisions still required
+## 6. Knowledge architecture
 
-Detailed technology choices, database strategy, package format, synchronization protocol, identity model, and release process remain open until evaluated and recorded in `DECISIONS.md`.
+Knowledge is a versioned corpus, not a folder of unstructured files. It needs stable resource identifiers, typed metadata, extensible categories and cross-links, learning prerequisites, source and license records, evidence and review status, version and compatibility information, integrity manifests, and portable export/import.
+
+Keep source text human-readable and schemas machine-readable.
+
+## 7. Storage and preservation
+
+Use local-first storage for the initial catalog. SQLite is the proposed first prototype, not the permanent archive format. Export must remain possible without the original database.
+
+Use cryptographic digests for integrity checks. Use signatures when publisher authenticity is needed. Design independent replication and conflict resolution before enabling automatic synchronization. Preserve migration and restoration procedures.
+
+## 8. Interfaces and contracts
+
+Each component must document purpose, scope, public inputs and outputs, data formats and schema versions, dependencies, error behavior, offline behavior, security assumptions, compatibility policy, tests, and conformance fixtures.
+
+Do not publish an interface as stable until it has examples and compatibility tests.
+
+## 9. Safety, security, and editorial trust
+
+Separate software security from knowledge correctness. A valid signature does not prove a claim is true; a passing schema does not prove an instruction is safe.
+
+High-consequence content requires domain-appropriate review. AI is an assistant, not an authority. Use least privilege, secure update practices, dependency review, and explicit trust boundaries.
+
+## 10. Decisions still required
+
+See `DECISIONS.md`. No agent may silently finalize licensing, database evolution, package format, synchronization protocol, identity, release policy, or OS base choice.

@@ -11,16 +11,20 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 
 ## Phase 1 — Civilization Foundation v0.1
 
-- [ ] Inspect and clean the existing repository scaffold.
-- [ ] Define CKD v0.1 and versioning/compatibility policy.
-- [ ] Define resource metadata and source/license/provenance records.
-- [ ] Define extensible category taxonomy.
-- [ ] Define Learning Path schema and prerequisite relationships.
+- [x] Publish the master specification and first implementation plan.
+- [x] Add draft v0.1 schemas for resources, CKD documents, categories, learning paths, and sources.
+- [x] Add an original Basic Electricity CKD example marked unreviewed.
+- [ ] Owner review and approval of schema contracts and identifier conventions.
+- [ ] Inspect and clean the remaining repository scaffold.
+- [ ] Define the final CKD v0.1 and compatibility/migration policy.
+- [ ] Define resource metadata and source/license/provenance rules in detail.
+- [ ] Define extensible category taxonomy behavior.
+- [ ] Define Learning Path graph validation rules.
+- [ ] Select and document the automated validation/test tooling.
 - [ ] Implement schema validation and automated tests.
-- [ ] Implement local Resource Catalog prototype (Python + SQLite baseline).
+- [ ] Implement local Resource Catalog prototype.
 - [ ] Implement SHA-256 integrity generation and verification.
 - [ ] Implement import/export to documented portable files.
-- [ ] Create one original Basic Electricity demonstration learning resource.
 - [ ] Verify clean checkout, offline operation, export, and restore.
 
 **Exit condition:** another contributor can clone the project, run documented tests, create and validate a resource, search/list it locally, export it, and verify its integrity.

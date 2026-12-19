@@ -7,13 +7,12 @@
 
 Civilization OS must be modular, portable, inspectable, resilient, usable offline, and maintainable across generations. Software is a means of accessing and maintaining knowledge, not the only container in which knowledge can exist.
 
-## 2. Eight system domains
+## 2. Seven system domains
 
 1. **Civilization Core** — boot process, operating-system base, kernel integration, drivers, filesystems, device support, system services, and recovery environment.
 2. **Civilization Platform** — catalog, search, resource manager, storage, package management, installation, updates, import/export, synchronization, and user interfaces.
 3. **Civilization Knowledge** — structured encyclopedia, scientific and technical knowledge, practical guides, references, and knowledge graph.
 4. **Civilization History** — human history, prehistory, cultures, chronology, discoveries, primary sources, and historical uncertainty.
-5. **Civilization AI** — AI fundamentals, algorithms, datasets, model formats, training, evaluation, and optional AI assistants.
 6. **Civilization Recovery** — resilience and restoration of essential community services, infrastructure, production, repair, and technical capability.
 7. **Civilization Network** — global archives, mirrors, replication, integrity checking, distribution, and removable-media exchange.
 8. **Civilization Education** — curricula, prerequisite graphs, lessons, exercises, assessments, and localization.
@@ -28,13 +27,13 @@ These are responsibility boundaries, not a requirement to create separate servic
 - Distribution and preservation: offline packages, removable media, mirrors, synchronization, restoration.
 - Applications: terminal, lightweight desktop, web, and mobile clients.
 - Operating-system distribution: bootable environment and hardware integration, developed after the portable knowledge foundation.
-- Optional AI: replaceable integrations for discovery, explanation, translation, and tutoring.
+- AI is not a required platform or OS subsystem. The knowledge corpus teaches AI theory, implementation, training, evaluation, and deployment so readers can build independent AI systems if they choose.
 
 ## 4. Dependency direction
 
 Prefer dependencies flowing from user interfaces toward stable domain contracts and data formats. Knowledge files must not depend on the UI, a database, a cloud API, or an AI provider.
 
-A failure in AI, network synchronization, or a graphical client must not make local knowledge unreadable. The catalog must support export to documented files. Avoid turning a small local prototype into unnecessary distributed services.
+A failure in network synchronization or a graphical client must not make local knowledge unreadable. Civilization OS does not require or plan a built-in AI subsystem. The catalog must support export to documented files. Avoid turning a small local prototype into unnecessary distributed services.
 
 ## 5. Portability and minimal OS strategy
 
@@ -53,7 +52,7 @@ Do not begin by writing a custom kernel. First build the portable knowledge foun
 1. **Minimal Core:** boot integration, kernel, essential drivers, memory/process management, filesystems, basic system services, recovery and CLI access.
 2. **Optional Platform:** lightweight GUI, catalog/search clients, package tools, networking, synchronization, and other user applications.
 3. **Independent Knowledge Archive:** separately stored and distributable content packages, metadata, indexes, and integrity manifests.
-4. **Optional AI:** replaceable local or remote AI components; never required for basic OS or archive access.
+4. **External user-installed tools:** users may independently install software of their choice, but no AI runtime, provider, model, or AI service is part of the required Civilization OS architecture.
 
 The layers must communicate through documented interfaces and portable formats. Failure or removal of an optional layer must not corrupt or make the archive inaccessible.
 

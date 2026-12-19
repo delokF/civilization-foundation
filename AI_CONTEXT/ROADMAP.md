@@ -23,7 +23,8 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [x] Select and document the initial validation/test stack (Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, Git).
 - [x] Add the initial Python Validation Engine and command-line validation entry point.
 - [x] Add initial pytest cases for CKD schema validation and input/setup errors.
-- [ ] Run the complete test suite against a clean checkout and verify the published example through the CLI.
+- [x] Add GitHub Actions CI for package installation, tests, and the demonstration CKD.
+- [ ] Verify the latest CI run after the first knowledge collection was added.
 - [ ] Implement cross-resource reference and duplicate-identifier validation.
 - [ ] Implement Learning Path prerequisite and cycle validation.
 - [ ] Implement local Resource Catalog prototype.
@@ -35,6 +36,8 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 
 ## Phase 2 — Civilization Knowledge Infrastructure
 
+- [x] Create the initial portable knowledge directory and editorial conventions.
+- [x] Add the first original Mathematics CKD draft, explicitly marked unreviewed.
 - [ ] Expand CKD for articles, practical guides, references, diagrams, datasets, and media.
 - [ ] Build prerequisite and cross-reference graphs.
 - [ ] Add evidence, review, uncertainty, and correction workflows.

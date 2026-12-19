@@ -30,3 +30,6 @@ htmlcov/
 *.tmp
 *.swp
 *.bak
+
+# Local rebuildable catalog database
+.civilization/

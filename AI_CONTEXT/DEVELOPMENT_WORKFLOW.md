@@ -1,40 +1,34 @@
 # Development Workflow
 
-## 1. Before a task
+## Before a task
 
-- Read `START_HERE.md`.
+- Read `START_HERE.md` and the current milestone documents.
 - Identify the component and affected interfaces.
-- Inspect the current implementation, tests, and Git status.
+- Inspect the current implementation, tests, Git status, and branch.
 - Check relevant decisions and open issues.
 - Define a narrow scope and acceptance criteria.
 
-## 2. During a task
+## During a task
 
 - Make small, reviewable changes.
 - Preserve existing behavior unless the task explicitly changes it.
-- Avoid unrelated refactoring.
+- Avoid unrelated refactoring and unnecessary dependencies.
 - Add or update tests with behavior changes.
 - Update schemas and documentation when interfaces or data formats change.
-- Ask for project-owner approval when a change crosses an unresolved decision.
+- Ask the project owner to resolve an open decision before implementing an irreversible choice.
 
-## 3. Before completion
+## Before completion
 
 - Run the relevant test suite and validation tools.
 - Review the diff for accidental changes, secrets, generated files, and license issues.
 - Check documentation references.
-- Update the project context and changelog when warranted.
-- Do not commit or push unless explicitly authorized by the repository owner or task.
+- Update project context and changelog when warranted.
+- Do not commit, push, deploy, or release unless explicitly authorized.
 
-## 4. Handoff format
+## Handoff
 
-Provide a concise report with:
-- Summary
-- Files changed
-- Tests and validation (commands and results)
-- Limitations or failures
-- Decisions required
-- Suggested next task
+Report summary, files changed, behavior implemented, exact tests and results, limitations, decisions required, and the next recommended task.
 
-## 5. Git discipline
+## Git discipline
 
 Do not rewrite shared history or force-push unless explicitly authorized. Do not discard user changes. If the working tree contains unexpected modifications, stop and clarify before destructive operations.

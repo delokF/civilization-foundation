@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "validate-collection":
         try:
             issues = validate_collection(args.root, args.schemas_dir)
-        except ValidationSetupError as exc:
+        except (DocumentReadError, ValidationSetupError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
 

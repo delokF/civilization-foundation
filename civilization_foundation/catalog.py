@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-import re
 from typing import Any
 
 from civilization_foundation.collection import validate_collection
@@ -122,13 +122,13 @@ class ResourceCatalog:
         except (DocumentReadError, ValidationSetupError) as exc:
             raise CatalogError(str(exc)) from exc
         if issues:
-            preview = "\\n".join(f"- {issue}" for issue in issues[:20])
+            preview = "\n".join(f"- {issue}" for issue in issues[:20])
             remainder = len(issues) - min(len(issues), 20)
             if remainder:
-                preview += f"\\n- ... and {remainder} more issue(s)"
+                preview += f"\n- ... and {remainder} more issue(s)"
             raise CatalogError(
                 f"Collection validation failed with {len(issues)} issue(s); "
-                f"the existing catalog was not changed.\\n{preview}"
+                f"the existing catalog was not changed.\n{preview}"
             )
 
         records: list[tuple[Any, ...]] = []
@@ -249,7 +249,7 @@ class ResourceCatalog:
             destination.parent.mkdir(parents=True, exist_ok=True)
             temporary = destination.with_name(destination.name + ".tmp")
             temporary.write_text(
-                json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             temporary.replace(destination)
@@ -283,7 +283,13 @@ class ResourceCatalog:
         if manifest.get("format_version") != MANIFEST_FORMAT_VERSION:
             raise CatalogError("Unsupported catalog manifest version.")
         entries = manifest.get("resources")
-        if not isinstance(entries, list) or manifest.get("resource_count") != len(entries):
+        resource_count = manifest.get("resource_count")
+        if (
+            not isinstance(entries, list)
+            or isinstance(resource_count, bool)
+            or not isinstance(resource_count, int)
+            or resource_count != len(entries)
+        ):
             raise CatalogError("Catalog manifest resource_count does not match its resources array.")
 
         expected: dict[str, tuple[str, str, int]] = {}

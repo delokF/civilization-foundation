@@ -20,7 +20,7 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [ ] Define resource metadata and source/license/provenance rules in detail.
 - [ ] Define extensible category taxonomy behavior.
 - [ ] Define Learning Path graph validation rules.
-- [ ] Select and document the automated validation/test tooling.
+- [x] Select and document the initial validation/test stack (Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, Git).
 - [ ] Implement schema validation and automated tests.
 - [ ] Implement local Resource Catalog prototype.
 - [ ] Implement SHA-256 integrity generation and verification.
@@ -85,8 +85,10 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 
 ## Phase 8 — Civilization Core / OS
 
+- [x] Approve the minimal layered OS direction: small base, separate archive, CLI and lightweight GUI, optional disableable services.
 - [ ] Evaluate mature OS foundations and boot approaches.
-- [ ] Define minimum hardware profiles and support policy.
+- [ ] Define measurable minimum hardware profiles and support policy.
+- [ ] Define reproducible minimal build process and toolchain preservation.
 - [ ] Build a recovery-focused bootable environment.
 - [ ] Integrate local catalog, viewer, search, and removable-media tools.
 - [ ] Test drivers, filesystems, and hardware compatibility.

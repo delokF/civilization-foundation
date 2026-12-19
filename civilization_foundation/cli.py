@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from civilization_foundation.catalog import CatalogError, ResourceCatalog
+from civilization_foundation.integrity import IntegrityError, create_manifest, verify_manifest
 from civilization_foundation.collection import validate_collection
 from civilization_foundation.validator import (
     DocumentReadError,
@@ -43,6 +44,17 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("schemas/v0.1"),
     )
+    integrity = subparsers.add_parser("integrity", help="create and verify whole-collection SHA-256 manifests")
+    integrity_commands = integrity.add_subparsers(dest="integrity_command", required=True)
+
+    integrity_create = integrity_commands.add_parser("create", help="create an integrity manifest")
+    integrity_create.add_argument("--root", type=Path, default=Path("knowledge"))
+    integrity_create.add_argument("--output", type=Path, required=True)
+
+    integrity_verify = integrity_commands.add_parser("verify", help="verify a collection against an integrity manifest")
+    integrity_verify.add_argument("--manifest", type=Path, required=True)
+    integrity_verify.add_argument("--root", type=Path, default=Path("knowledge"))
+
     catalog = subparsers.add_parser("catalog", help="manage the local SQLite resource catalog")
     catalog_commands = catalog.add_subparsers(dest="catalog_command", required=True)
 
@@ -84,6 +96,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+
+    if args.command == "integrity":
+        try:
+            if args.integrity_command == "create":
+                count = create_manifest(args.root, args.output)
+                print(f"CREATED: integrity manifest for {count} file(s) at {args.output}")
+                return 0
+            if args.integrity_command == "verify":
+                count = verify_manifest(args.manifest, args.root)
+                print(f"VERIFIED: {count} collection file(s) against {args.manifest}")
+                return 0
+        except IntegrityError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
 
     if args.command == "validate":
         try:

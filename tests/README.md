@@ -32,6 +32,20 @@ civilization catalog list
 civilization catalog show cf:knowledge:mathematics:counting-numbers-and-zero
 ```
 
+Export the CKD inventory manifest and restore a separate local catalog:
+
+```bash
+civilization catalog export --root knowledge --output .civilization/catalog-manifest.json
+civilization catalog restore \
+  --manifest .civilization/catalog-manifest.json \
+  --root knowledge --schemas-dir schemas/v0.1 \
+  --database .civilization/restored.sqlite3
+civilization catalog list --database .civilization/restored.sqlite3
+```
+
+The manifest records CKD IDs, relative paths, sizes, and SHA-256 digests. It does
+not contain the resource files and is not digitally signed.
+
 The default local database is `.civilization/catalog.sqlite3`; it is generated data
 and is excluded from version control.
 

@@ -64,7 +64,10 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - No independent offline viewer or full-text search index; current catalog search is a local metadata substring scan.
 - No production Civilization OS or custom kernel.
 - No complete encyclopedia, history archive, or curriculum corpus.
-- No AI model, training pipeline, or AI service.
+- No AI model, training pipeline, or AI service; a built-in AI subsystem is not part of the approved architecture.
+- Comprehensive Civilization Knowledge quality standard added at `docs/governance/knowledge-quality-standard.md`.
+- Contributor startup instructions and `knowledge/README.md` now require the quality standard, systematic coverage planning, and visible gap tracking.
+- AI clarified as a knowledge subject only: the encyclopedia is expected to explain how to understand and build AI systems, but Civilization OS/Foundation will not include a required AI runtime, assistant, model, or provider integration.
 
 A passing schema check proves structural conformance only. It does not prove factual correctness, source quality, license permission, safety, or authenticity. The first Mathematics article is explicitly unreviewed and its redistribution license remains unknown.
 
@@ -78,9 +81,10 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 ## Immediate next work
 
-1. Obtain the owner's decision on proposal P-001 in `DECISIONS.md` (directory-based portable archive layout).
-2. Implement archive export/restore after the format is approved; include schemas, integrity verification, collection validation, and catalog rebuild.
-3. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
+1. Build a subject taxonomy and coverage matrix for Civilization Knowledge, beginning with foundational mathematics and its prerequisites; keep explicit gap and source-coverage registers.
+2. Expand the editorial workflow and machine-readable metadata so source checking, technical review, approval, uncertainty, and licensing are distinct states.
+3. Resolve proposal P-001 in `DECISIONS.md` before implementing the canonical portable archive layout.
+4. Continue source-grounded knowledge resources only after defining their scope, prerequisite map, and review requirements.
 ## Accuracy rule
 
 Update this file only after checking the repository and running relevant commands. Record the branch and revision inspected. Never claim tests passed unless they were actually executed.

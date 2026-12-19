@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilization.foundation/schemas/v0.1/ckd.schema.json",
+  "title": "Civilization Knowledge Document v0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "metadata",
+    "content"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "metadata": {
+      "$ref": "resource.schema.json"
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "format",
+        "body"
+      ],
+      "properties": {
+        "format": {
+          "const": "markdown"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "body"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

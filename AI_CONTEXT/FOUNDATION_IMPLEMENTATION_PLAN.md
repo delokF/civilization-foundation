@@ -37,9 +37,9 @@ Calculate and verify SHA-256 digests for files and packages. Clearly distinguish
 
 Validate metadata and CKD documents against versioned schemas. Add tests for valid and invalid examples, missing fields, malformed references, and integrity mismatches.
 
-## 3. Proposed initial technology baseline
+## 3. Approved initial technology baseline
 
-The following stack is proposed for the first prototype and requires project-owner approval before implementation-specific dependencies are introduced:
+The project owner approved the following stack for the first prototype:
 
 - Python for implementation;
 - SQLite for a local catalog database;

@@ -21,12 +21,11 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [ ] Define extensible category taxonomy behavior.
 - [ ] Define Learning Path graph validation rules.
 - [x] Select and document the initial validation/test stack (Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, Git).
-- [x] Add the initial Python Validation Engine and command-line validation entry point.
-- [x] Add initial pytest cases for CKD schema validation and input/setup errors.
-- [x] Add GitHub Actions CI for package installation, tests, and the demonstration CKD.
-- [ ] Verify the latest CI run after the first knowledge collection was added.
-- [ ] Implement cross-resource reference and duplicate-identifier validation.
-- [ ] Implement Learning Path prerequisite and cycle validation.
+- [x] Add the initial Python Validation Engine and single-document CLI.
+- [x] Add collection validation for duplicate IDs, missing cross-references, and category/learning-path cycles.
+- [x] Add pytest cases for CKD schema validation, collection references, duplicate IDs, and prerequisite cycles.
+- [x] Add GitHub Actions CI for package installation, tests, and resource/collection validation commands.
+- [ ] Verify the latest CI run after the collection CLI command was added.
 - [ ] Implement local Resource Catalog prototype.
 - [ ] Implement SHA-256 integrity generation and verification.
 - [ ] Implement import/export to documented portable files.
@@ -39,7 +38,8 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [x] Create the initial portable knowledge directory and editorial conventions.
 - [x] Add the first original Mathematics CKD draft, explicitly marked unreviewed.
 - [ ] Expand CKD for articles, practical guides, references, diagrams, datasets, and media.
-- [ ] Build prerequisite and cross-reference graphs.
+- [x] Add initial cross-resource reference validation.
+- [x] Add initial learning-path prerequisite reference and cycle validation.
 - [ ] Add evidence, review, uncertainty, and correction workflows.
 - [ ] Add multilingual content and translation relationships.
 - [ ] Establish editorial review and source-quality practices.

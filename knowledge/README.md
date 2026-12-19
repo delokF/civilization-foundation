@@ -10,6 +10,10 @@ The first article is an original introductory draft in mathematics. It is
 marked unreviewed and has unknown redistribution licensing. It must not be
 presented as an expert-reviewed or fully approved learning resource.
 
+## Coverage planning
+
+Domain maps and visible topic gaps are maintained in `knowledge/coverage/`. Start with the [coverage planning guide](coverage/README.md) and the [Mathematics coverage map](coverage/mathematics-coverage-map.md). These are planning artifacts, not evidence that listed subjects have already been written or reviewed.
+
 ## Quality standard
 
 All contributors must follow `docs/governance/knowledge-quality-standard.md`. For substantial subjects, create a coverage outline and maintain a visible gap list before and during drafting. Prefer a complete, well-sourced sequence of connected resources over isolated shallow articles. Never label a collection complete merely because every currently existing file passes schema validation.

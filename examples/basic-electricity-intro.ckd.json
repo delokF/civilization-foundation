@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "metadata": {
+    "schema_version": "0.1",
+    "id": "cf:knowledge:basic-electricity-intro",
+    "title": "Basic Electricity: First Concepts",
+    "resource_type": "learning_resource",
+    "description": "An introductory, conceptual overview of electric charge, current, voltage, and resistance. This example demonstrates the CKD format; it is not a practical electrical-work guide.",
+    "version": "0.1.0",
+    "language": "en",
+    "category_ids": [
+      "science.physics.electricity"
+    ],
+    "creators": [
+      {
+        "name": "Civilization Foundation contributors",
+        "role": "original educational draft"
+      }
+    ],
+    "source_ids": [],
+    "license": {
+      "status": "unknown",
+      "identifier": null,
+      "url": null,
+      "attribution": null,
+      "notes": "Repository licensing and content licensing have not been finalized."
+    },
+    "review": {
+      "status": "unreviewed",
+      "reviewed_at": null,
+      "reviewer_role": null,
+      "scope": null,
+      "limitations": [
+        "Introductory conceptual material only.",
+        "Not instructions for working on electrical installations or equipment."
+      ]
+    },
+    "integrity": null,
+    "created_at": "2026-12-19T00:00:00Z",
+    "updated_at": null,
+    "related_resource_ids": []
+  },
+  "content": {
+    "format": "markdown",
+    "body": "# Basic Electricity: First Concepts\n\n## Purpose\n\nThis short resource introduces four ideas used to describe simple electrical systems. It assumes no prior knowledge of electricity.\n\n## Electric charge\n\nElectric charge is a property of matter. In basic circuit theory, charge is measured in coulombs (C). Two kinds of charge are commonly described as positive and negative.\n\n## Electric current\n\nElectric current describes how quickly electric charge passes a point. Its unit is the ampere (A). A current of one ampere corresponds to one coulomb of charge passing a point each second.\n\n## Voltage\n\nVoltage is the difference in electric potential between two points. It is measured in volts (V). In an introductory analogy, voltage can be compared to a difference in water pressure, but the analogy is limited and should not be treated as a complete physical explanation.\n\n## Resistance\n\nResistance describes how strongly a component opposes electric current. It is measured in ohms (Ω). For an ideal ohmic resistor under fixed conditions, Ohm's law relates voltage, current, and resistance: V = I × R.\n\n## Scope and safety\n\nThis is a conceptual learning resource only. It does not provide instructions for mains electricity, wiring, repairs, or experiments involving hazardous voltages. Practical electrical work requires appropriate training, equipment, and compliance with local safety requirements.\n\n## Next learning steps\n\nA future learning path should connect this introduction to measurement units, energy, simple circuit models, and safe low-voltage educational theory."
+  }
+}

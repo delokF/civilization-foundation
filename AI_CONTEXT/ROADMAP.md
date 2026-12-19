@@ -31,7 +31,7 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [x] Export a portable CKD inventory manifest and restore/rebuild a local catalog after path, inventory, size, ID, and SHA-256 checks.
 - [x] Add local Unicode-aware metadata search to the catalog CLI.
 - [x] Add non-mutating SHA-256 verification for CKD inventory manifests.
-- [ ] Extend SHA-256 manifests to all required collection assets.
+- [x] Add deterministic SHA-256 integrity manifests and non-mutating verification for all regular files under a selected knowledge collection root.
 - [ ] Implement full archive packaging/import/export to documented portable files.
 - [ ] Verify clean checkout, offline operation, export, and restore.
 

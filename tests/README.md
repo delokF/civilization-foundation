@@ -37,6 +37,7 @@ Export the CKD inventory manifest and restore a separate local catalog:
 
 ```bash
 civilization catalog export --root knowledge --output .civilization/catalog-manifest.json
+civilization catalog verify --manifest .civilization/catalog-manifest.json --root knowledge
 civilization catalog restore \
   --manifest .civilization/catalog-manifest.json \
   --root knowledge --schemas-dir schemas/v0.1 \
@@ -50,5 +51,5 @@ not contain the resource files and is not digitally signed.
 The default local database is `.civilization/catalog.sqlite3`; it is generated data
 and is excluded from version control.
 
-Additional catalog tests cover Unicode-aware metadata search, manifest export/restore, digest mismatch detection,
+Additional catalog tests cover Unicode-aware metadata search, manifest export/restore/verification, digest mismatch detection,
 unsafe manifest paths, stale-index rejection, and the CLI export/restore commands.

@@ -2,68 +2,64 @@
 
 **Last documentation update:** 2026-12-19  
 **Branch:** `main`  
-**Status:** Master specification, contributor context, and first draft data contracts are present. Application implementation has not started.
+**Implementation status:** Initial Python validation engine and CLI added; Resource Catalog is not implemented.
 
 ## Verified repository state
 
-The GitHub repository is `delokF/civilization-foundation`. The updated project documentation, five draft v0.1 JSON Schemas, and one CKD example were fetched successfully from the `main` branch after creation.
+The GitHub repository is `delokF/civilization-foundation`. The repository contains the project specifications, five draft v0.1 JSON Schemas, one unreviewed CKD example, and the first Python implementation.
 
-The schemas cover resource metadata, Civilization Knowledge Documents, categories, learning paths, and source records. The Basic Electricity example is explicitly marked unreviewed and is conceptual material only.
+## Implemented
 
-## What exists
-
-- Project mission, five mission pillars, and eight conceptual system domains.
-- AI-agnostic startup, execution, validation, documentation-maintenance, and handoff rules.
-- Master specification for the long-term Civilization OS ecosystem.
-- Initial architecture, governance, editorial, and safety policies.
-- Roadmap, decision register, and v0.1 implementation plan.
-- Draft JSON Schema 2020-12 contracts under `schemas/v0.1/`.
-- A small CKD example at `examples/basic-electricity-intro.ckd.json`.
+- Python package scaffold under `civilization_foundation/`.
+- JSON Schema Draft 2020-12 validation using the approved jsonschema library.
+- Local schema registry using declared schema IDs, including resolution of relative references such as the CKD schema's reference to `resource.schema.json`.
+- Format checking through JSON Schema's FormatChecker.
+- Command-line validation entry point: `civilization validate`.
+- Structured validation issues with instance and schema paths.
+- Initial pytest coverage for valid CKD, missing required fields, malformed JSON, non-object JSON roots, and missing schema directories.
+- Component documentation for the Validation Engine.
 
 ## Validation performed
 
-- All five schema files and the CKD example were fetched from GitHub.
-- All six JSON documents parsed successfully as JSON.
-- The CKD schema's relative reference to `resource.schema.json` resolves to the expected file.
-- The example contains the required metadata fields defined by the resource schema.
-- **Formal JSON Schema validation has not yet been run.**
-- No automated test framework has been selected or executed.
-- No application build or runtime test exists.
+- Previously confirmed all five schema files and the CKD example are valid JSON and the CKD schema's relative reference points to the resource schema.
+- Python modules were syntax-checked locally.
+- An isolated smoke test using a minimal Draft 2020-12 schema pair confirmed that local relative schema references resolve and invalid nested metadata produces a validation issue.
+- **The repository's full pytest suite has not yet been run against a clean checkout.**
+- **The actual Basic Electricity example has not yet been executed through the new CLI in this environment.**
+- No CI workflow has been added.
 
 ## Not implemented or not verified
 
-- No production Civilization OS or custom kernel.
-- No bootable distribution.
 - No Resource Catalog application or SQLite database.
-- No schema validation CLI or automated schema test suite.
-- No category/taxonomy engine or prerequisite-graph validator.
+- No category/taxonomy engine or cross-document reference validator.
+- No Learning Path graph validator or cycle detection.
 - No source/license registry implementation.
-- No SHA-256 file/package verification tool.
-- No offline search/viewer or import/export workflow.
-- No global replication or synchronization system.
+- No SHA-256 file/package verification command.
+- No import/export workflow.
+- No offline search/viewer.
+- No production Civilization OS or custom kernel.
 - No complete encyclopedia, history archive, or curriculum corpus.
 - No AI model, training pipeline, or AI service.
 - No CI pipeline.
 
-A schema file is a data contract draft, not an implementation of the system described by that contract. A sample document is not evidence that a full knowledge collection exists.
+A passing schema check proves structural conformance only. It does not prove factual correctness, source quality, license permission, safety, or authenticity.
 
 ## Current authoritative direction
 
-Read `CIVILIZATION_OS_MASTER_SPECIFICATION.md` for the full mission and target architecture.
+The first implementation milestone remains the local, offline-capable resource catalog and knowledge-data foundation described in `FOUNDATION_IMPLEMENTATION_PLAN.md`.
 
-The first implementation milestone is `FOUNDATION_IMPLEMENTATION_PLAN.md`: build a local, offline-capable resource catalog and knowledge-data foundation before attempting a bootable OS.
+The approved first-prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. The schema contracts remain draft contracts pending technical and owner review.
 
-The approved first-prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. The draft v0.1 schema contracts themselves still require technical review before being treated as stable.
-
-The project owner has also approved the minimal layered OS direction: small base image, separate knowledge archive, CLI and lightweight GUI modes, optional disableable services, and multi-architecture targets based on actual testing. A custom kernel remains a long-term research direction; kernel language and architecture are undecided.
+The owner-approved minimal OS direction remains a small layered base with a separate knowledge archive, CLI and lightweight GUI modes, optional disableable services, and multi-architecture targets published only after testing. A custom kernel remains a long-term research direction; kernel language and architecture are undecided.
 
 ## Immediate next work
 
-1. Review and approve or revise the v0.1 data contracts.
-2. Implement formal JSON Schema validation using the approved stack.
-3. Add tests for references, duplicate identifiers, missing resources, and learning-path cycles.
-4. Implement the local catalog and integrity commands.
-5. Verify offline operation, export, and restore from a clean checkout.
+1. Run the complete test suite against a clean checkout and fix any failures.
+2. Add cross-resource validation for duplicate IDs and missing category/source/resource references.
+3. Add Learning Path validation, including prerequisite reference and cycle detection.
+4. Implement the local SQLite Resource Catalog.
+5. Implement SHA-256 integrity generation and verification.
+6. Start the first editorially structured Civilization Knowledge collection while preserving explicit source, rights, and review status.
 
 ## Accuracy rule
 

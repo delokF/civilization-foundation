@@ -29,3 +29,6 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Documented the catalog and excluded its generated local database from Git.
 - GitHub Actions run 50457228780 passed on the catalog CLI and compatibility-test commit: dependency installation, the full pytest suite, Basic Electricity validation, and knowledge collection validation.
 - Extended GitHub Actions to build and inspect the local SQLite catalog from the repository's real knowledge collection. Run 50457273237 passed all workflow steps, including the catalog scan/list.
+- Added portable CKD inventory manifest export and restore. Restore checks manifest structure, safe relative paths, exact CKD inventory, resource IDs, file sizes, and SHA-256 digests before rebuilding the SQLite index.
+- Added tests for manifest round-trip, valid-content tampering, stale catalog exports, unsafe paths, and CLI export/restore.
+- Extended GitHub Actions to export the repository catalog manifest and restore a separate SQLite index. Run 50457580372 passed the full workflow, including the round-trip.

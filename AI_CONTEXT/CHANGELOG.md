@@ -34,3 +34,5 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Extended GitHub Actions to export the repository catalog manifest and restore a separate SQLite index. Run 50457580372 passed the full workflow, including the round-trip.
 - Added Unicode-aware local metadata search and a non-mutating CKD manifest verification command.
 - Updated CI to exercise catalog search, manifest verification, and restore. Run 50457849136 passed the full test and end-to-end workflow.
+- Refactored collection validation to load and meta-validate schemas once per run and reuse the registry for all documents. Added a regression test for the single-load behavior.
+- GitHub Actions run 50458055955 passed the full test suite and end-to-end catalog workflow after the validation optimization.

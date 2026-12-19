@@ -27,9 +27,10 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [x] Add GitHub Actions CI for package installation, tests, and resource/collection validation commands.
 - [x] Verify CI: the full test suite, Basic Electricity validation, and knowledge collection validation passed in GitHub Actions run 15.
 - [x] Implement the initial rebuildable SQLite index with scan/list/show CLI and collection-validation gate.
-- [ ] Complete the Resource Catalog prototype with portable metadata export and verified restore/rebuild workflow.
-- [ ] Implement SHA-256 integrity generation and verification.
-- [ ] Implement import/export to documented portable files.
+- [x] Export a portable CKD inventory manifest and restore/rebuild a local catalog after path, inventory, size, ID, and SHA-256 checks.
+- [ ] Add local catalog search and complete the Resource Catalog query interface.
+- [ ] Extend SHA-256 manifests to all required collection assets and add a standalone verification command.
+- [ ] Implement full archive packaging/import/export to documented portable files.
 - [ ] Verify clean checkout, offline operation, export, and restore.
 
 **Exit condition:** another contributor can clone the project, run documented tests, create and validate a resource, search/list it locally, export it, and verify its integrity.

@@ -75,6 +75,10 @@ def build_parser() -> argparse.ArgumentParser:
     restore.add_argument("--schemas-dir", type=Path, default=Path("schemas/v0.1"))
     restore.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
 
+    verify = catalog_commands.add_parser("verify", help="verify a CKD inventory manifest without changing the catalog")
+    verify.add_argument("--manifest", type=Path, required=True)
+    verify.add_argument("--root", type=Path, default=Path("knowledge"))
+
     return parser
 
 
@@ -143,6 +147,10 @@ def main(argv: list[str] | None = None) -> int:
             if args.catalog_command == "restore":
                 count = catalog.restore_manifest(args.manifest, args.root, args.schemas_dir)
                 print(f"RESTORED: {count} resource(s) into {args.database}")
+                return 0
+            if args.catalog_command == "verify":
+                count = catalog.verify_manifest(args.manifest, args.root)
+                print(f"VERIFIED: {count} resource(s) against {args.manifest}")
                 return 0
         except CatalogError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)

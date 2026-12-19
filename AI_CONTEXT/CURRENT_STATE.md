@@ -31,6 +31,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Catalog CLI commands: `civilization catalog scan`, `civilization catalog list`, and `civilization catalog show`.
 - Catalog database schema versioning through SQLite `PRAGMA user_version`; the default local database path `.civilization/catalog.sqlite3` is ignored by Git.
 - Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/show behavior, query behavior, and rejection of newer unsupported database versions.
+- Portable CKD inventory manifest export/restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
 
 ## Validation performed
@@ -50,8 +51,8 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - No complete Resource Catalog milestone yet: portable metadata export/restore, search, and dedicated digest verification remain unimplemented.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
-- No SHA-256 file/package verification command.
-- No import/export workflow.
+- No standalone SHA-256 verification command or integrity manifest covering all collection files; current manifest covers CKD documents only.
+- No full archive packaging/import/export workflow; current export/restore handles a CKD inventory manifest and rebuilds the local index.
 - No offline search/viewer.
 - No production Civilization OS or custom kernel.
 - No complete encyclopedia, history archive, or curriculum corpus.
@@ -71,9 +72,10 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
 2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
-3. Complete the Resource Catalog milestone with portable metadata export and clean restore/rebuild tests.
-4. Implement a dedicated SHA-256 integrity manifest and verification workflow; distinguish integrity from authenticity and editorial correctness.
-5. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
+3. Add local catalog search and complete the Resource Catalog query interface.
+4. Extend integrity manifests beyond CKD files to all required collection assets and add a standalone verification command; distinguish integrity from authenticity and editorial correctness.
+5. Design full archive packaging/import/export and test clean restore from a copied archive.
+6. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 
 ## Accuracy rule
 

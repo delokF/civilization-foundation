@@ -117,6 +117,7 @@ class ResourceCatalog:
         if not collection_root.is_dir():
             raise CatalogError(f"Knowledge directory does not exist: {collection_root}")
 
+        source_paths = self._resource_files(collection_root)
         try:
             issues = validate_collection(collection_root, schemas_dir)
         except (DocumentReadError, ValidationSetupError) as exc:
@@ -132,9 +133,7 @@ class ResourceCatalog:
             )
 
         records: list[tuple[Any, ...]] = []
-        for path in sorted(collection_root.rglob("*.ckd.json")):
-            if path.is_symlink() or not path.resolve().is_relative_to(collection_root):
-                raise CatalogError(f"CKD file must be a regular file inside the collection: {path}")
+        for path in source_paths:
             document = _read_ckd(path)
             metadata = document["metadata"]
             relative_path = path.relative_to(collection_root).as_posix()
@@ -308,7 +307,11 @@ class ResourceCatalog:
             if not isinstance(relative, str) or not relative or "\\\\" in relative:
                 raise CatalogError(f"Invalid portable resource path: {relative!r}")
             portable_path = PurePosixPath(relative)
-            if portable_path.is_absolute() or any(part in {"", ".", ".."} for part in portable_path.parts):
+            if (
+                portable_path.is_absolute()
+                or portable_path.as_posix() != relative
+                or any(part in {"", ".", ".."} for part in portable_path.parts)
+            ):
                 raise CatalogError(f"Unsafe resource path in manifest: {relative!r}")
             if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
                 raise CatalogError(f"Invalid SHA-256 digest for resource '{resource_id}'.")

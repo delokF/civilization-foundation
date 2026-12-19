@@ -54,7 +54,7 @@ The long-term Civilization OS direction is a minimal base image with optional la
 
 ## Initial implementation
 
-The first executable component is the Python Validation Engine. It validates JSON documents against local versioned schemas and resolves local relative schema references without network access.
+The first executable components are the Python Validation Engine and Collection Validator. They validate individual JSON resources and check cross-references between resources, categories, sources, and learning paths without requiring a network connection.
 
 Install development dependencies and run tests:
 
@@ -72,7 +72,15 @@ python -m civilization_foundation.cli validate \
   --schemas-dir schemas/v0.1
 ```
 
-See [Validation Engine documentation](docs/architecture/VALIDATION_ENGINE.md) and [current project state](AI_CONTEXT/CURRENT_STATE.md) for implementation status and known limitations.
+Validate the complete knowledge collection:
+
+```bash
+python -m civilization_foundation.cli validate-collection \
+  --root knowledge \
+  --schemas-dir schemas/v0.1
+```
+
+See [Validation Engine documentation](docs/architecture/VALIDATION_ENGINE.md), [Collection Validation documentation](docs/architecture/COLLECTION_VALIDATION.md), and [current project state](AI_CONTEXT/CURRENT_STATE.md).
 
 ## Civilization Knowledge
 
@@ -95,7 +103,7 @@ Start with `AI_CONTEXT/START_HERE.md`. The complete mission and target architect
 
 ## Current status
 
-**Stage:** Initial executable validation component and first unreviewed Mathematics knowledge draft; Resource Catalog and complete knowledge corpus are not yet implemented.
+**Stage:** Initial executable validation components and first unreviewed Mathematics knowledge draft; Resource Catalog and complete knowledge corpus are not yet implemented.
 
 A production catalog, complete encyclopedia, bootable OS, global archive network, or AI system is not yet claimed. The implementation status is tracked in `AI_CONTEXT/CURRENT_STATE.md`.
 

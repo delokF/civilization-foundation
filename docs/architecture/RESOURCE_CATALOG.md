@@ -76,6 +76,6 @@ The manifest inventories CKD files only. It does not package or hash category, s
 - Only CKD JSON documents are indexed.
 - One scan represents one selected collection root per database.
 - Search, categories as query filters, sources as first-class records, and learning-path queries are not yet implemented.
-- Import/export and independent database backup/restore workflows remain future work.
-- The digest is recorded during scanning; a dedicated verify command is not yet implemented.
+- Full archive packaging, all-file manifests, and independent database backup/restore workflows remain future work.
+- SHA-256 values are checked during manifest restore; a standalone verify command and manifests for non-CKD collection files are not yet implemented.
 - The database schema is an initial implementation contract, not a permanent public API.

@@ -77,11 +77,9 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 ## Immediate next work
 
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
-2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
-3. Optimize collection validation so large archives do not reload schema sets for every document.
+2. Extend integrity manifests beyond CKD files to all required collection assets; distinguish integrity from authenticity and editorial correctness.
 3. Design full archive packaging/import/export and test clean restore from a copied archive.
 4. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
-
 ## Accuracy rule
 
 Update this file only after checking the repository and running relevant commands. Record the branch and revision inspected. Never claim tests passed unless they were actually executed.

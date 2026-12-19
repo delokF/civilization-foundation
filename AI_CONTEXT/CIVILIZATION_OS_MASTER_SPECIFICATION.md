@@ -58,22 +58,28 @@ These are responsibility boundaries, not a requirement to create eight network s
 
 Cross-cutting concerns include governance, safety, editorial review, security, accessibility, localization, preservation, licensing, and maintenance.
 
-## 6. Operating-system ambition and portability
+## 6. Minimal operating system and hardware portability
 
-The long-term goal includes a Civilization OS that can boot and provide useful access to the archive on a broad range of available hardware. “On anything” is an aspiration, not a technically literal guarantee.
+The approved direction is to make Civilization OS as small as reasonably possible while retaining a useful, maintainable system. The minimum OS image must not contain the complete knowledge archive or every application. It should contain only the components needed to boot on a supported target, initialize essential hardware, manage memory and processes, access supported storage/filesystems, provide essential system services, and expose a basic recovery and command-line environment.
 
-Requirements:
+The goal is broad compatibility with old, low-resource, and diverse hardware. “Run anywhere” is an aspiration, not a literal guarantee. Compatibility must be established through documented hardware profiles and actual tests. Candidate CPU architectures include x86_64, ARM64, and RISC-V, subject to boot, driver, firmware, and maintenance feasibility.
 
-- investigate hardware families and boot environments rather than assuming one architecture;
-- prioritize portable knowledge and tools before building a custom kernel;
-- use mature operating-system foundations where they provide better reliability than writing low-level infrastructure from scratch;
-- keep the knowledge corpus accessible from other operating systems;
-- provide low-resource interfaces, including terminal and lightweight graphical access;
-- document hardware requirements, supported devices, limitations, and tested configurations;
-- preserve source code, build instructions, toolchains, and recovery procedures;
-- treat x86_64, ARM64, and RISC-V as candidate targets, with support based on feasibility and testing.
+### 6.1 Layered system
 
-Do not start by writing a new kernel or custom bootloader. First build a portable knowledge and catalog foundation that can survive replacement of the OS layer.
+1. **Minimal Core:** boot integration, kernel, essential drivers, memory/process management, filesystems, basic services, recovery tools, and CLI access.
+2. **Optional Platform:** lightweight graphical environment, catalog and search clients, package management, networking, synchronization, and additional applications.
+3. **Independent Knowledge Archive:** separately distributed content and metadata packages that can be stored on internal or removable media and read from other operating systems.
+4. **Optional AI:** local or remote AI tools that can be installed or removed without affecting essential system and archive functions.
+
+The system must support both command-line and lightweight graphical modes. Optional services and components should be independently disableable where practical. No core knowledge workflow may require a network connection, graphical desktop, or AI model.
+
+### 6.2 Kernel and implementation language
+
+A custom kernel is a long-term research direction, not the first implementation milestone. First build the portable knowledge foundation and evaluate mature operating-system foundations. Do not commit to a custom kernel language or architecture yet. If custom low-level components are approved later, select languages per subsystem based on reliability, hardware interfaces, maintainability, and measurable resource constraints; C, C++, and assembly are candidates, not a decision already made.
+
+### 6.3 Reproducibility
+
+Preserve source code, build instructions, toolchains, configuration, and recovery procedures. The long-term target is a reproducible minimal build from documented sources. Keep the knowledge archive accessible from ordinary tools and other operating systems; it must not be locked inside the OS image or a proprietary application.
 
 ## 7. Civilization Knowledge: from first principles to advanced capability
 

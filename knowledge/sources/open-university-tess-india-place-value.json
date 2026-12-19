@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1",
+  "id": "cf:source:open-university:tess-india-place-value",
+  "source_type": "open_educational_resource",
+  "title": "TI-AIE: Using Structured Resources to Develop Understanding — Place Value",
+  "creators": [
+    "The Open University",
+    "TESS-India"
+  ],
+  "publisher": "The Open University / OpenLearn Create",
+  "published_at": null,
+  "stable_locator": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=57301&printable=1",
+  "accessed_at": "2026-12-19T00:00:00Z",
+  "rights_status": "known",
+  "license_identifier": "CC BY-SA 3.0",
+  "attribution_required": true,
+  "evidence_notes": "The page states that, except for third-party materials and otherwise noted content, the unit is available under a Creative Commons Attribution-ShareAlike licence. It explains the ten digits, base ten, positional value, zero as a placeholder, and concrete teaching representations. Third-party images and separately acknowledged material are excluded from this reuse permission. This project cites the resource and does not reproduce its text or figures.",
+  "retrieval_notes": "Inspected the introductory section and acknowledgements/license statement on 2026-12-19."
+}

@@ -48,7 +48,9 @@ We will not begin by writing a custom kernel. The first working result is a port
 - automated validation and tests;
 - a small original “Basic Electricity” learning resource.
 
-The proposed initial prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. It remains subject to project-owner approval and is not a permanent technology decision for every future system.
+The approved initial prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. This decision applies to Civilization Foundation v0.1; it does not mandate these technologies for every future system.
+
+The long-term Civilization OS direction is a minimal base image with optional layers, CLI and lightweight GUI modes, independently disableable optional services, and a knowledge archive distributed separately from the OS. A custom kernel is a long-term research direction; its language and architecture have not been selected.
 
 ## Repository map
 

@@ -53,16 +53,17 @@ Read `CIVILIZATION_OS_MASTER_SPECIFICATION.md` for the full mission and target a
 
 The first implementation milestone is `FOUNDATION_IMPLEMENTATION_PLAN.md`: build a local, offline-capable resource catalog and knowledge-data foundation before attempting a bootable OS.
 
-The proposed first-prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. The stack and schema contracts remain subject to project-owner review where recorded as proposed or unresolved.
+The approved first-prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. The draft v0.1 schema contracts themselves still require technical review before being treated as stable.
+
+The project owner has also approved the minimal layered OS direction: small base image, separate knowledge archive, CLI and lightweight GUI modes, optional disableable services, and multi-architecture targets based on actual testing. A custom kernel remains a long-term research direction; kernel language and architecture are undecided.
 
 ## Immediate next work
 
 1. Review and approve or revise the v0.1 data contracts.
-2. Decide the first-prototype validation/test stack.
-3. Run formal JSON Schema validation against valid and invalid fixtures.
-4. Add tests for references, duplicate identifiers, missing resources, and learning-path cycles.
-5. Implement the local catalog and integrity commands.
-6. Verify offline operation, export, and restore from a clean checkout.
+2. Implement formal JSON Schema validation using the approved stack.
+3. Add tests for references, duplicate identifiers, missing resources, and learning-path cycles.
+4. Implement the local catalog and integrity commands.
+5. Verify offline operation, export, and restore from a clean checkout.
 
 ## Accuracy rule
 

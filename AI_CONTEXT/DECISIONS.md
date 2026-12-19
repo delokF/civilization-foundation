@@ -86,9 +86,30 @@ This register separates owner-approved decisions from proposals and unresolved q
 - **Reason:** A small, inspectable, locally usable toolchain with low initial complexity.
 - **Consequences:** Keep the data exportable and avoid coupling the permanent archive to SQLite. Reassess individual technologies only through a documented decision based on implementation evidence.
 
-## Proposed initial implementation baseline
+## Proposed implementation directions
 
-No additional baseline proposal is currently recorded.
+### P-001 — Directory-based portable knowledge archive
+
+- **Status:** Proposed; awaiting owner decision.
+- **Context:** The Resource Catalog and integrity tooling can validate and index a local collection, but the project still needs a reproducible way to copy a complete knowledge collection together with the schemas required to validate it.
+- **Proposal:** Use an ordinary directory as the canonical v0.1 archive export. Proposed layout:
+
+  ```text
+  civilization-archive/
+    manifest.json
+    payload/
+      knowledge/
+      schemas/
+      RESTORE.md
+  ```
+
+  The integrity manifest would cover every regular file under `payload/` and remain beside it, outside the hashed payload. Restore would verify the manifest, copy the payload to a selected destination, validate the collection with the included schemas, and rebuild the local SQLite index. ZIP or TAR could later be optional transport wrappers around the same directory layout, not the canonical data model.
+
+- **Alternatives considered:** ZIP as the canonical package; TAR as the canonical package; a single proprietary binary container.
+- **Reasons for this proposal:** Ordinary files remain directly readable; no new runtime dependency or compression library is required; directory copies work with common file managers, removable media, and standard backup tools; the package is easy to inspect and recover manually.
+- **Trade-offs:** Uses more storage than compressed archives; copying a directory is not automatically atomic; file permissions and timestamps need an explicit preservation policy; the current integrity manifest does not authenticate the publisher.
+- **Compatibility note:** This would be a provisional v0.1 export layout, not a guarantee that future archive formats cannot evolve.
+- **Owner decision required:** Approve this directory-based layout, or select a different canonical v0.1 archive format before implementation.
 
 ## Awaiting owner decision
 

@@ -56,7 +56,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 
 ## Not implemented or not verified
 
-- The Resource Catalog prototype supports scan/list/search/show, CKD manifest export/verify/restore, and local index rebuild. Full archive packaging and all-file integrity coverage remain incomplete.
+- The Resource Catalog prototype supports scan/list/search/show, CKD manifest export/verify/restore, and local index rebuild. A separate integrity manifest covers every regular file under the selected knowledge root; full archive packaging remains incomplete.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
 - No manifest covers the entire Git repository or external package dependencies; the whole-collection manifest covers regular files under the selected knowledge root.

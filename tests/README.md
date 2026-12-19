@@ -53,3 +53,16 @@ and is excluded from version control.
 
 Additional catalog tests cover Unicode-aware metadata search, manifest export/restore/verification, digest mismatch detection,
 unsafe manifest paths, stale-index rejection, and the CLI export/restore commands.
+
+Whole-collection integrity tests cover every regular file (not only CKD), deterministic
+manifest generation, changed/added/missing files, unsafe paths, symbolic-link
+rejection, and the integrity CLI.
+
+Create and verify an archive-wide manifest:
+
+```bash
+civilization integrity create --root knowledge --output .civilization/knowledge-integrity.json
+civilization integrity verify --root knowledge --manifest .civilization/knowledge-integrity.json
+```
+
+See `docs/architecture/INTEGRITY_MANIFEST.md` for the format and trust boundaries.

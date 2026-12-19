@@ -96,6 +96,7 @@ def test_show_returns_none_for_unknown_id(tmp_path: Path) -> None:
     catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
     assert catalog.get_resource("missing.resource") is None
 
+
 def test_catalog_cli_scan_list_and_show(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = make_collection(tmp_path / "knowledge")
     database = tmp_path / "catalog.sqlite3"
@@ -116,6 +117,22 @@ def test_catalog_cli_scan_list_and_show(tmp_path: Path, capsys: pytest.CaptureFi
     ]) == 0
     assert '"title": "Counting Numbers and Zero"' in capsys.readouterr().out
 
+    manifest = tmp_path / "catalog-manifest.json"
+    assert main([
+        "catalog", "export", "--root", str(root),
+        "--output", str(manifest), "--database", str(database),
+    ]) == 0
+    assert "EXPORTED: 1 resource(s)" in capsys.readouterr().out
+
+    restored_database = tmp_path / "restored.sqlite3"
+    assert main([
+        "catalog", "restore", "--manifest", str(manifest),
+        "--root", str(root), "--schemas-dir", str(SCHEMAS),
+        "--database", str(restored_database),
+    ]) == 0
+    assert "RESTORED: 1 resource(s)" in capsys.readouterr().out
+    assert ResourceCatalog(restored_database).list_resources()
+
 
 def test_newer_database_schema_is_rejected_without_modification(tmp_path: Path) -> None:
     database = tmp_path / "catalog.sqlite3"
@@ -130,6 +147,7 @@ def test_newer_database_schema_is_rejected_without_modification(tmp_path: Path) 
     connection = sqlite3.connect(database)
     assert connection.execute("PRAGMA user_version").fetchone()[0] == 99
     connection.close()
+
 
 def test_manifest_export_and_restore_rebuild_catalog(tmp_path: Path) -> None:
     root = make_collection(tmp_path / "knowledge")
@@ -157,7 +175,9 @@ def test_manifest_restore_rejects_modified_source_file(tmp_path: Path) -> None:
     before = catalog.list_resources()
 
     resource_file = root / "mathematics" / "numbers.ckd.json"
-    resource_file.write_text(resource_file.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+    document = json.loads(resource_file.read_text(encoding="utf-8"))
+    document["metadata"]["title"] += " changed"
+    resource_file.write_text(json.dumps(document), encoding="utf-8")
 
     with pytest.raises(CatalogError, match="Integrity check failed"):
         catalog.restore_manifest(manifest, root, SCHEMAS)

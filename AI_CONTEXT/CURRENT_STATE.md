@@ -27,6 +27,12 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - One original Mathematics draft: `knowledge/mathematics/arithmetic/counting-numbers-and-zero.ckd.json`.
 - One taxonomy record: `knowledge/categories/mathematics-arithmetic.json`.
 
+- Initial SQLite Resource Catalog with atomic full-collection scans, SHA-256 snapshot recording, metadata listing, and resource inspection.
+- Catalog CLI commands: `civilization catalog scan`, `civilization catalog list`, and `civilization catalog show`.
+- Catalog database schema versioning through SQLite `PRAGMA user_version`; the default local database path `.civilization/catalog.sqlite3` is ignored by Git.
+- Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, and query behavior.
+- Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
+
 ## Validation performed
 
 - Previously confirmed all five schema files and the Basic Electricity example are valid JSON and the CKD schema's relative reference points to the resource schema.
@@ -40,7 +46,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 
 ## Not implemented or not verified
 
-- No Resource Catalog application or SQLite database.
+- No complete Resource Catalog milestone yet: portable metadata export/restore, search, and dedicated digest verification remain unimplemented.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
 - No SHA-256 file/package verification command.
@@ -64,8 +70,8 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
 2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
-3. Implement the local SQLite Resource Catalog.
-4. Implement SHA-256 integrity generation and verification.
+3. Complete the Resource Catalog milestone with portable metadata export and clean restore/rebuild tests.
+4. Implement a dedicated SHA-256 integrity manifest and verification workflow; distinguish integrity from authenticity and editorial correctness.
 5. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 
 ## Accuracy rule

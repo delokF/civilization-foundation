@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "id": "cf:source:nist:metric-si-prefixes",
+  "source_type": "official_technical_reference",
+  "title": "Metric (SI) Prefixes",
+  "creators": [
+    "National Institute of Standards and Technology"
+  ],
+  "publisher": "National Institute of Standards and Technology",
+  "published_at": null,
+  "stable_locator": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+  "accessed_at": "2026-12-19T00:00:00Z",
+  "rights_status": "unknown",
+  "license_identifier": null,
+  "attribution_required": true,
+  "evidence_notes": "Official NIST reference describing SI decimal prefixes and their powers-of-ten relationships. Supports the section connecting decimal place value to metric units. Rights status for this specific page and third-party assets has not been independently established; cited as a reference, not reproduced.",
+  "retrieval_notes": "Inspected the page's SI-prefix explanation on 2026-12-19."
+}

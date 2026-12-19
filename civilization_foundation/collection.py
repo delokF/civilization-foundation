@@ -10,7 +10,8 @@ from typing import Any
 from civilization_foundation.validator import (
     DocumentReadError,
     ValidationSetupError,
-    validate_document,
+    load_schema_registry,
+    validate_data,
 )
 
 
@@ -82,11 +83,8 @@ def validate_collection(
     if not collection_root.is_dir():
         raise ValidationSetupError(f"Knowledge directory does not exist: {collection_root}")
 
-    # Load schemas once up front so a broken schema set fails as setup, not as
-    # dozens of repeated document errors.
-    from civilization_foundation.validator import load_schema_registry
-
-    schemas, _ = load_schema_registry(schema_root)
+    # Load and meta-validate the schema set once, then reuse it for every file.
+    schemas, registry = load_schema_registry(schema_root)
     required_schemas = {
         "ckd.schema.json",
         "category.schema.json",
@@ -114,7 +112,7 @@ def validate_collection(
         for path in paths:
             try:
                 document = _read_record(path)
-                validation = validate_document(path, schema_root / schema_name, schema_root)
+                validation = validate_data(document, schema_name, schemas, registry)
             except (DocumentReadError, ValidationSetupError) as exc:
                 issues.append(CollectionIssue("read_or_schema_error", str(path), str(exc)))
                 continue

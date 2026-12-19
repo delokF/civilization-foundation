@@ -36,7 +36,7 @@ Exit codes:
 
 ## Checks
 
-The schema registry is loaded and meta-validated once per collection run, then reused for every discovered document. This avoids repeated schema file reads and schema meta-validation as a collection grows.
+The schema registry is loaded and meta-validated once per collection run, then reused for every discovered document through the in-memory `validate_data` API. This avoids repeated schema file reads and schema meta-validation as a collection grows. A regression test ensures the registry loader is called once.
 
 The initial implementation checks document schemas, duplicate resource/category/
 source/learning-path IDs, missing resource category/source/related-resource

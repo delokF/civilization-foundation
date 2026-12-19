@@ -1,87 +1,103 @@
 # AI Agent Entry Point
 
-**Mandatory reading for every AI agent and human contributor.**
+**Mandatory reading for every human contributor and every AI agent, regardless of provider or tool.**
 
-Do not begin implementation work before reading this document and the relevant project context.
+This repository must be understandable without private chat history. No agent may rely on undocumented memory as the only source of project truth.
 
-## 1. Required startup sequence
+## Mandatory startup sequence
 
 1. Read this file completely.
-2. Read `PROJECT_OVERVIEW.md` and `CURRENT_STATE.md`.
-3. Read the relevant parts of `ARCHITECTURE.md`.
-4. Read applicable workflow, coding, documentation, testing, and security standards.
-5. Review `DECISIONS.md` for approved and unresolved decisions.
-6. Read the relevant component documentation.
-7. Inspect the actual repository, Git status, and existing tests.
-8. State any important conflict between documentation and implementation before changing affected areas.
+2. Read `PROJECT_OVERVIEW.md`.
+3. Read `CIVILIZATION_OS_MASTER_SPECIFICATION.md` for the full mission and target architecture.
+4. Read `CURRENT_STATE.md` to distinguish implemented work from plans.
+5. Read `ARCHITECTURE.md` and relevant documents under `docs/`.
+6. Read `DECISIONS.md`; respect approved decisions and do not silently resolve open decisions.
+7. Read `ROADMAP.md` and `FOUNDATION_IMPLEMENTATION_PLAN.md` to identify the current milestone.
+8. Read applicable workflow, coding, documentation, testing, security, and editorial standards.
+9. Inspect the actual repository, branch, Git status, source files, schemas, and tests.
+10. Identify conflicts between documentation and implementation before changing affected areas.
 
-Do not assume that documentation perfectly describes the implementation. Verify important details against actual files and tests.
+If a referenced document is missing, report that fact. Never pretend to have read unavailable files.
 
-## 2. Project mission
+## Project truth and authority
 
-Civilization Foundation is a modular, independent, long-term knowledge infrastructure intended to preserve human knowledge and support education, technological continuity, and civilization recovery.
+When sources conflict, use this priority:
 
-It is not merely a website, application, AI assistant, or encyclopedia. It combines software infrastructure, structured knowledge, education, historical records, distribution mechanisms, and long-term preservation.
+1. Explicit current instruction from the project owner.
+2. Approved decisions in `DECISIONS.md`.
+3. Current implementation and tests, for claims about what actually works.
+4. Current specifications and standards.
+5. Roadmaps and proposals.
+6. External assumptions or an agent's suggestions.
 
-## 3. Mandatory working rules
+A conflict between implementation and specification is a finding to report, not permission to silently rewrite either one.
 
-- Follow the established architecture and approved decisions.
-- Prefer open, documented, portable standards.
-- Avoid unnecessary dependencies and vendor lock-in.
-- Preserve offline accessibility wherever applicable.
-- Keep components modular and independently usable.
-- Preserve compatibility unless a breaking change is explicitly approved.
-- Never invent facts, sources, test results, or implementation status.
-- Label assumptions, proposals, and unresolved decisions.
-- Inspect before editing; avoid duplicating existing functionality.
-- Keep changes scoped to the task.
-- Do not include secrets, private credentials, or personal data in the repository.
+## Mission summary
 
-## 4. Documentation is part of implementation
+Civilization OS is a global, resilient human-knowledge preservation, education, access, and restoration ecosystem. Its long-term goal includes a bootable OS for diverse available hardware, a portable knowledge archive, beginner-to-expert learning paths, detailed history, practical resilience knowledge, and the ability to understand and progressively recreate technologies—including computing and modest AI systems.
 
-After significant changes, update only the relevant documents:
+It must remain useful offline and must not depend on one company, server, operating system, repository, network, AI provider, or original developer.
 
-- `CURRENT_STATE.md` — implementation status changes.
-- `ARCHITECTURE.md` — structural or interface changes.
-- `ROADMAP.md` — milestone or priority changes.
-- `DECISIONS.md` — approved decisions and their rationale.
-- `CHANGELOG.md` — meaningful changes.
-- Component documentation — component behavior, interfaces, and constraints.
+The first deliverable is not the OS kernel. It is Civilization Foundation v0.1: a working resource catalog and knowledge-data foundation with schemas, categories, learning paths, source/license records, integrity verification, tests, and a small Basic Electricity demonstration resource.
 
-Do not rewrite unrelated documentation or claim that planned work is complete.
+## Mandatory engineering rules
 
-## 5. Decision authority
+- Inspect before editing; never assume the repository matches a prior chat.
+- Preserve user changes and existing behavior unless explicitly tasked to change them.
+- Prefer open, documented, portable formats and small dependency sets.
+- Keep knowledge readable without the app, database, internet, or AI.
+- Keep components modular, but do not introduce microservices without a demonstrated need.
+- Separate implemented behavior, tested behavior, proposals, and future aspirations.
+- Do not claim compatibility with hardware or platforms that were not tested.
+- Do not invent sources, citations, review status, tests, or implementation state.
+- Never put secrets, tokens, credentials, or private user data in the repository.
+- Respect copyright and license conditions; unknown rights are not permission to redistribute.
+- Treat AI output as unverified until checked against sources and appropriate review.
+- Require qualified review and explicit limitations for high-consequence knowledge.
+- Avoid content that enables violence, weapon construction, or other harmful activity.
 
-AI agents may analyze options and propose improvements. They must not silently approve major architectural, licensing, governance, security, or compatibility decisions.
+## AI-agnostic documentation maintenance
 
-Record unresolved matters in `DECISIONS.md` as **Awaiting project-owner decision**. Do not convert a proposal into a requirement without approval.
+Documentation is part of the product. Every significant change must leave enough context for the next contributor, including agents using a different model.
 
-## 6. Validation
+Update only relevant files:
 
-Before reporting completion:
+- `CURRENT_STATE.md` when implementation or verified status changes.
+- `ARCHITECTURE.md` when boundaries, dependencies, or interfaces change.
+- `DECISIONS.md` when the owner approves a decision.
+- `ROADMAP.md` when priorities or milestones change.
+- `CHANGELOG.md` for meaningful changes.
+- schemas and component docs when data contracts or behavior change.
+- `CIVILIZATION_OS_MASTER_SPECIFICATION.md` only when the owner-approved mission or requirements change.
 
-- Run relevant automated tests.
-- Validate changed schemas and configuration.
-- Check documentation links where practical.
-- Check compatibility with dependent components.
-- Report exactly which checks were executed.
-- Distinguish passed, failed, skipped, and unverified checks.
+Do not mark a task complete solely by updating documentation.
 
-Never claim that something works merely because code was written.
+## Decision protocol
 
-## 7. Handoff requirements
+Agents may research and recommend options. They may not silently approve major decisions involving architecture, licensing, governance, security, data formats, compatibility, or irreversible migration.
 
-At the end of a task, report:
+Record a proposal with options, trade-offs, evidence, consequences, and status **Awaiting owner decision**. Only the project owner can approve it.
 
-1. What changed.
-2. Files created, modified, or removed.
-3. Validation performed and exact results.
-4. Known limitations and failures.
-5. Unresolved decisions.
-6. Recommended next step.
+## Task execution protocol
 
-Leave the repository understandable to the next contributor.
+1. Restate the objective and acceptance criteria.
+2. Identify affected components, files, schemas, and consumers.
+3. Inspect current implementation and tests.
+4. Make the smallest coherent change.
+5. Add or update tests for changed behavior.
+6. Run relevant validation and record exact commands/results.
+7. Review the diff for accidental changes, security, licensing, and compatibility.
+8. Update relevant project context.
+9. Provide a handoff report.
 
-## 8. Universal rule
+## Validation and reporting
 
-Every significant project change must leave the repository understandable to the next contributor, regardless of which AI model or development tool is used. The project must never depend on one agent remembering undocumented information.
+Classify each check as passed, failed, skipped, or not run. Include exact commands and results. Never state all tests pass if only a subset was run. Never claim a build, release, upload, or deployment succeeded without confirmation.
+
+## Handoff format
+
+Report objective and outcome; files created, modified, and removed; behavior implemented; tests and validation with results; limitations and failures; unresolved owner decisions; exact next recommended task.
+
+## Universal rule
+
+The project must never depend on one AI model, one chat history, or undocumented memory. The repository itself must contain the current, understandable, verifiable context needed by the next contributor.

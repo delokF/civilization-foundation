@@ -32,3 +32,5 @@ Meaningful project changes are recorded here. This is not a substitute for Git h
 - Added portable CKD inventory manifest export and restore. Restore checks manifest structure, safe relative paths, exact CKD inventory, resource IDs, file sizes, and SHA-256 digests before rebuilding the SQLite index.
 - Added tests for manifest round-trip, valid-content tampering, stale catalog exports, unsafe paths, and CLI export/restore.
 - Extended GitHub Actions to export the repository catalog manifest and restore a separate SQLite index. Run 50457580372 passed the full workflow, including the round-trip.
+- Added Unicode-aware local metadata search and a non-mutating CKD manifest verification command.
+- Updated CI to exercise catalog search, manifest verification, and restore. Run 50457849136 passed the full test and end-to-end workflow.

@@ -33,6 +33,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/search/show/export/verify/restore behavior, manifest tampering and unsafe-path rejection, and rejection of newer unsupported database versions.
 - Portable CKD inventory manifest export, non-mutating verification, and restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
 - Unicode-aware case-insensitive substring search over indexed metadata.
+- Whole-collection SHA-256 integrity manifests with deterministic file inventories, safe path validation, symlink rejection, and non-mutating verification; covers all regular files under the selected collection root.
 - Collection validation now loads and meta-validates the schema registry once per run and reuses it for all resource, category, source, and learning-path documents.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
 
@@ -50,6 +51,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - Manifest export/restore commit `77805f90d235ae4414cc070958d547231717c829` passed GitHub Actions run 50457580372, including catalog manifest export and restore into a separate SQLite database.
 - Catalog search and non-mutating manifest verification commit `4c6c64118ae8a198b5335bc12b2a9aa0ce0cfe46` passed GitHub Actions run 50457849136, including the full pytest suite and end-to-end catalog search, verification, and restore.
 - Schema-registry reuse commit `9f93baa163623abff2706010c7d29f72ebb84d65` passed GitHub Actions run 50458055955, including the full pytest suite, CKD validation, collection validation, and catalog workflow.
+- Whole-collection integrity manifest commit `b0ba4aed22e1b1f9f502a1ef1df8ee5b69104c39` passed GitHub Actions run 50458219549: 33 tests passed, the knowledge collection validated, catalog scan/search/export/verify/restore passed, and the full integrity manifest created and verified all 3 files under `knowledge/`.
 - No claim is made that the Mathematics article has received independent subject-matter review.
 
 ## Not implemented or not verified
@@ -57,7 +59,7 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - The Resource Catalog prototype supports scan/list/search/show, CKD manifest export/verify/restore, and local index rebuild. Full archive packaging and all-file integrity coverage remain incomplete.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
-- No integrity manifest covering all collection files; the current SHA-256 manifest covers CKD documents only.
+- No manifest covers the entire Git repository or external package dependencies; the whole-collection manifest covers regular files under the selected knowledge root.
 - No full archive packaging/import/export workflow; current export/restore handles a CKD inventory manifest and rebuilds the local index.
 - No independent offline viewer or full-text search index; current catalog search is a local metadata substring scan.
 - No production Civilization OS or custom kernel.
@@ -77,9 +79,8 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 ## Immediate next work
 
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
-2. Extend integrity manifests beyond CKD files to all required collection assets; distinguish integrity from authenticity and editorial correctness.
-3. Design full archive packaging/import/export and test clean restore from a copied archive.
-4. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
+2. Design full archive packaging/import/export and test clean restore from a copied archive.
+3. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 ## Accuracy rule
 
 Update this file only after checking the repository and running relevant commands. Record the branch and revision inspected. Never claim tests passed unless they were actually executed.

@@ -279,7 +279,12 @@ class ResourceCatalog:
             raise CatalogError("Catalog manifest root must be a JSON object.")
         if manifest.get("format") != MANIFEST_FORMAT:
             raise CatalogError("Unsupported catalog manifest format.")
-        if manifest.get("format_version") != MANIFEST_FORMAT_VERSION:
+        manifest_version = manifest.get("format_version")
+        if (
+            isinstance(manifest_version, bool)
+            or not isinstance(manifest_version, int)
+            or manifest_version != MANIFEST_FORMAT_VERSION
+        ):
             raise CatalogError("Unsupported catalog manifest version.")
         entries = manifest.get("resources")
         resource_count = manifest.get("resource_count")
@@ -336,16 +341,16 @@ class ResourceCatalog:
             resource_id, expected_digest, expected_size = expected[relative]
             if not path.resolve().is_relative_to(collection_root):
                 raise CatalogError(f"Manifest path escapes the collection root: {relative}")
+            actual_size = path.stat().st_size
+            actual_digest = _sha256(path)
+            if actual_size != expected_size or actual_digest != expected_digest:
+                raise CatalogError(f"Integrity check failed for resource '{relative}'.")
             document = _read_ckd(path)
             actual_id = document["metadata"].get("id")
             if actual_id != resource_id:
                 raise CatalogError(
                     f"Resource ID mismatch for '{relative}': manifest has '{resource_id}', file has '{actual_id}'."
                 )
-            actual_size = path.stat().st_size
-            actual_digest = _sha256(path)
-            if actual_size != expected_size or actual_digest != expected_digest:
-                raise CatalogError(f"Integrity check failed for resource '{relative}'.")
 
         return self.scan(collection_root, schemas_dir)
 

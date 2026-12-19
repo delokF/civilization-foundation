@@ -27,7 +27,9 @@ Exit codes:
 
 The function `validate_document(document_path, schema_path, schemas_dir)`
 returns a sorted list of `ValidationIssue` values. An empty list means the
-document passed structural validation.
+document passed structural validation. For callers that already loaded the local
+schema set, `validate_data(document, schema_name, schemas, registry)` validates
+an in-memory object against that reusable registry without re-reading schemas.
 
 All schema files matching *.schema.json in the selected directory are loaded
 and meta-validated. They are registered by their declared schema IDs, so

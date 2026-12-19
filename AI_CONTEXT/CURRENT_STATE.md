@@ -2,7 +2,6 @@
 
 **Last documentation update:** 2026-12-19  
 **Branch:** `main`  
-**Last verified documentation commit:** `b1e7b2d1d6d8ba3942ce15b800ea2bd0ec33f8ed`  
 **Status:** Master specification, contributor context, and first draft data contracts are present. Application implementation has not started.
 
 ## Verified repository state

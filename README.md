@@ -48,7 +48,7 @@ We will not begin by writing a custom kernel. The first working result is a port
 - automated validation and tests;
 - a small original “Basic Electricity” learning resource.
 
-The initial prototype baseline is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. These are first-stage choices, not permanent decisions for every future system.
+The proposed initial prototype stack is Python, SQLite, JSON Schema Draft 2020-12, pytest, Markdown/UTF-8, and Git. It remains subject to project-owner approval and is not a permanent technology decision for every future system.
 
 ## Repository map
 

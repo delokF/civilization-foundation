@@ -1,62 +1,58 @@
 # Project Overview
 
-## 1. Purpose
+## Identity
 
-Civilization Foundation aims to preserve, organize, verify, teach, distribute, and maintain access to human knowledge over long periods, including scenarios where ordinary digital infrastructure is unavailable.
+**Name:** Civilization OS  
+**Current repository:** Civilization Foundation  
+**Mission statement:** Preserve Knowledge. Restore Civilization. Enable the Future.
 
-The project includes both a software ecosystem and a body of structured, independently readable knowledge. Neither should be mistaken for the entirety of the project.
+Civilization Foundation is the first engineering stage of a much larger ecosystem. It is not the final operating system.
 
-## 2. Intended outcomes
+## Purpose
 
-- A modular software foundation with replaceable interfaces and services.
-- Structured knowledge that can be read and validated without the main application.
-- Learning paths from introductory to advanced levels.
-- Historical and scientific records with traceable sources.
-- Practical, safety-reviewed knowledge relevant to resilient communities and infrastructure.
-- Offline distribution, integrity checking, and independent replication.
-- Optional AI tools that assist discovery and explanation without becoming required dependencies.
+Preserve humanity's knowledge and the means to access, understand, verify, teach, reproduce, maintain, and extend it across generations. The system is intended to remain useful during severe infrastructure disruption, including loss of internet access and central services.
 
-## 3. Non-goals
+## What the project includes
 
-Unless separately approved, the project is not intended to:
+- A future bootable operating-system environment for a range of hardware.
+- A portable knowledge archive independent of that OS.
+- A catalog and resource-management platform.
+- Beginner-to-advanced education and prerequisite maps.
+- Historical, scientific, cultural, and technical records.
+- Practical resilience and recovery knowledge.
+- Independent global, local, and physical preservation.
+- Optional AI tools and educational material about AI.
 
-- replace scientific institutions, professional qualifications, or expert review;
-- present AI-generated output as verified knowledge;
-- centralize all content in a single proprietary service;
-- guarantee that any digital medium will preserve data indefinitely;
-- provide instructions that facilitate violence, weapons construction, exploitation, or other harmful activity;
-- claim completeness or certainty where evidence is limited.
+## What the project is not
 
-## 4. Primary audiences
+- Not only a Linux distribution.
+- Not only a website or desktop application.
+- Not only an encyclopedia.
+- Not an AI chatbot whose availability determines access to knowledge.
+- Not a promise that every technology can be reconstructed under every circumstance.
+- Not a claim that the repository already contains a complete archive.
 
-- learners and educators;
-- researchers and subject-matter reviewers;
-- archivists and preservation organizations;
-- software developers and maintainers;
-- communities seeking reliable educational and resilience resources.
+## Mission pillars
 
-## 5. Content quality model
+1. Preservation.
+2. Distribution.
+3. Accessibility.
+4. Reconstruction.
+5. Evolution.
 
-Knowledge should identify, where applicable:
+## First engineering milestone
 
-- the claim or subject;
-- source and author;
-- publication or revision date;
-- evidence type and confidence;
-- relevant uncertainty or disagreement;
-- license and reuse conditions;
-- review status and reviewer qualifications;
-- version and integrity information.
+Civilization Foundation v0.1 builds the minimum useful knowledge infrastructure: resource records, CKD documents, categories, learning paths, provenance and license metadata, integrity verification, validation, tests, and import/export.
 
-## 6. Design constraints
+See `CIVILIZATION_OS_MASTER_SPECIFICATION.md` and `FOUNDATION_IMPLEMENTATION_PLAN.md`.
 
-- Offline-first where feasible.
-- Human-readable source formats.
-- Machine-readable metadata.
-- Documented export and import paths.
-- No mandatory AI or cloud dependency for accessing core knowledge.
-- Clear separation between software, content, metadata, and third-party resources.
+## Guiding constraints
 
-## 7. Project status
-
-This file describes intent, not proof of implementation. Actual status is maintained in `CURRENT_STATE.md`.
+- Offline-first and local-first.
+- Open, documented, portable formats.
+- Human-readable content independent of the application.
+- Small and replaceable components.
+- No single provider or AI dependency.
+- Source provenance, licensing, uncertainty, and review status are explicit.
+- High-consequence content requires qualified review.
+- Claims about implementation and compatibility must be evidence-based.

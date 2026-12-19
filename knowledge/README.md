@@ -10,6 +10,10 @@ The first article is an original introductory draft in mathematics. It is
 marked unreviewed and has unknown redistribution licensing. It must not be
 presented as an expert-reviewed or fully approved learning resource.
 
+## Quality standard
+
+All contributors must follow `docs/governance/knowledge-quality-standard.md`. For substantial subjects, create a coverage outline and maintain a visible gap list before and during drafting. Prefer a complete, well-sourced sequence of connected resources over isolated shallow articles. Never label a collection complete merely because every currently existing file passes schema validation.
+
 ## Resource requirements
 
 - Use the applicable versioned CKD schema.

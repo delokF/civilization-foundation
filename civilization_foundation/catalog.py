@@ -259,13 +259,12 @@ class ResourceCatalog:
                 temporary.unlink(missing_ok=True)
         return len(manifest_resources)
 
-    def restore_manifest(
+    def verify_manifest(
         self,
         manifest_path: str | Path,
         root: str | Path,
-        schemas_dir: str | Path,
     ) -> int:
-        """Verify a portable manifest against CKD files, then rebuild the SQLite index."""
+        """Verify a portable manifest against CKD files without changing the catalog."""
         collection_root = Path(root).resolve()
         if not collection_root.is_dir():
             raise CatalogError(f"Knowledge directory does not exist: {collection_root}")
@@ -352,7 +351,23 @@ class ResourceCatalog:
                     f"Resource ID mismatch for '{relative}': manifest has '{resource_id}', file has '{actual_id}'."
                 )
 
-        return self.scan(collection_root, schemas_dir)
+        return len(entries)
+
+    def restore_manifest(
+        self,
+        manifest_path: str | Path,
+        root: str | Path,
+        schemas_dir: str | Path,
+    ) -> int:
+        """Verify a manifest, then rebuild the local index from canonical CKD files."""
+        verified_count = self.verify_manifest(manifest_path, root)
+        restored_count = self.scan(root, schemas_dir)
+        if restored_count != verified_count:
+            raise CatalogError(
+                "The CKD inventory changed between manifest verification and catalog rebuild."
+            )
+        return restored_count
+
 
     def search_resources(self, query: str, limit: int = 100) -> list[CatalogRecord]:
         """Search indexed metadata using a Unicode-aware case-insensitive substring match."""

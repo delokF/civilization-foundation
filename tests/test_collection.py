@@ -9,6 +9,13 @@ from civilization_foundation.collection import validate_collection
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas" / "v0.1"
 KNOWLEDGE = ROOT / "knowledge"
+SOURCE_MANITOBA = ROOT / "knowledge/sources/manitoba-grade-6-mathematics-2014.json"
+
+
+def copy_required_sources(root: Path) -> None:
+    source_dir = root / "sources"
+    source_dir.mkdir(exist_ok=True)
+    (source_dir / SOURCE_MANITOBA.name).write_bytes(SOURCE_MANITOBA.read_bytes())
 
 
 def test_current_knowledge_collection_has_valid_schema_and_references() -> None:
@@ -37,6 +44,7 @@ def test_missing_category_reference_is_reported(tmp_path: Path) -> None:
     (tmp_path / "math" / "resource.ckd.json").write_text(
         json.dumps(resource), encoding="utf-8"
     )
+    copy_required_sources(tmp_path)
 
     issues = validate_collection(tmp_path, SCHEMAS)
 
@@ -50,6 +58,7 @@ def test_duplicate_resource_ids_are_reported(tmp_path: Path) -> None:
     (tmp_path / "second").mkdir()
     (tmp_path / "first" / "one.ckd.json").write_text(content, encoding="utf-8")
     (tmp_path / "second" / "two.ckd.json").write_text(content, encoding="utf-8")
+    copy_required_sources(tmp_path)
 
     issues = validate_collection(tmp_path, SCHEMAS)
 
@@ -68,6 +77,7 @@ def test_learning_path_prerequisite_cycle_is_reported(tmp_path: Path) -> None:
     (tmp_path / "math" / "resource.ckd.json").write_text(
         json.dumps(resource), encoding="utf-8"
     )
+    copy_required_sources(tmp_path)
 
     learning_path = {
         "schema_version": "0.1",

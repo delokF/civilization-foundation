@@ -4,7 +4,7 @@
 
 Civilization Foundation is the first engineering foundation for **Civilization OS**: a long-term, modular ecosystem for preserving human knowledge, making it independently accessible, teaching it from first principles, and supporting the restoration and continued development of human civilization.
 
-This is not merely an operating system, website, encyclopedia, or AI assistant. The long-term vision combines a bootable operating-system environment, a portable knowledge archive, education, historical records, practical resilience knowledge, optional AI, and globally distributed preservation.
+This is not merely an operating system, website, encyclopedia, or AI assistant. The long-term vision combines a bootable operating-system environment, a portable knowledge archive, education, historical records, practical resilience knowledge, and globally distributed preservation. Civilization OS does not require or include a built-in AI subsystem.
 
 ## Mission
 
@@ -18,7 +18,7 @@ The long-term system should be useful to a person starting with no assumed techn
 2. **Distribution** — maintain independent copies across regions, institutions, devices, and physical media.
 3. **Accessibility** — support offline use, multiple languages, low-resource devices, and beginner-to-expert learning.
 4. **Reconstruction** — preserve prerequisite chains and practical knowledge for resilient communities and infrastructure.
-5. **Evolution** — allow future generations to maintain and improve the system without dependence on its founders or one AI provider.
+5. **Evolution** — allow future generations to maintain and improve the system without dependence on its founders, one AI provider, or any AI system.
 
 ## Long-term system domains
 
@@ -28,10 +28,11 @@ The long-term system should be useful to a person starting with no assumed techn
 | Civilization Platform | Catalog, search, resource management, packages, storage, import/export, synchronization, clients |
 | Civilization Knowledge | Science, engineering, practical knowledge, encyclopedia, knowledge graph |
 | Civilization History | Human history, cultures, chronology, discoveries, primary sources |
-| Civilization AI | AI fundamentals, models, datasets, training, evaluation, optional assistants |
 | Civilization Recovery | Resilient communities, essential services, infrastructure, production, repair |
 | Civilization Network | Independent archives, mirrors, replication, integrity, distribution |
 | Civilization Education | Curricula, prerequisites, lessons, exercises, assessments, localization |
+
+Artificial intelligence remains an important knowledge subject: the encyclopedia will teach how to understand, design, implement, train, and evaluate AI systems. It is not a required OS or platform subsystem.
 
 These are conceptual responsibility boundaries. They do not require separate services or repositories at the beginning.
 
@@ -105,7 +106,7 @@ Start with `AI_CONTEXT/START_HERE.md`. The complete mission and target architect
 
 **Stage:** Initial executable validation components and first unreviewed Mathematics knowledge draft; Resource Catalog and complete knowledge corpus are not yet implemented.
 
-A production catalog, complete encyclopedia, bootable OS, global archive network, or AI system is not yet claimed. The implementation status is tracked in `AI_CONTEXT/CURRENT_STATE.md`.
+A production catalog, complete encyclopedia, bootable OS, or global archive network is not yet claimed. No built-in AI system is part of the approved architecture. The implementation status is tracked in `AI_CONTEXT/CURRENT_STATE.md`.
 
 ## Contributor requirements
 

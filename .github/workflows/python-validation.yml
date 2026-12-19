@@ -36,6 +36,8 @@ jobs:
         run: |
           civilization catalog scan --root knowledge --schemas-dir schemas/v0.1
           civilization catalog list
+          civilization catalog search counting
           civilization catalog export --root knowledge --output .civilization/catalog-manifest.json
           civilization catalog restore --manifest .civilization/catalog-manifest.json --root knowledge --schemas-dir schemas/v0.1 --database .civilization/restored.sqlite3
           civilization catalog list --database .civilization/restored.sqlite3
+          civilization catalog search counting --database .civilization/restored.sqlite3

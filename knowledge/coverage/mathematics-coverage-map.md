@@ -3,7 +3,7 @@
 **Map ID:** `civilization.math.coverage`  
 **Version:** 0.1-draft  
 **Status:** Planning map; not a complete curriculum and not a claim that the subject is covered.  
-**Current collection evidence:** One unreviewed introductory draft, [Counting Numbers and Zero](../mathematics/arithmetic/counting-numbers-and-zero.ckd.json). All other topics below are planned unless explicitly marked otherwise.
+**Current collection evidence:** Two Mathematics CKD drafts exist: [Counting Numbers and Zero](../mathematics/arithmetic/counting-numbers-and-zero.ckd.json) and [Numerals, Place Value, and the Decimal Number System](../mathematics/arithmetic/numerals-place-value-decimal-system.ckd.json). Both remain unreviewed. Three source records support the second article; one source record is attached to the first. All other topics below are planned unless explicitly marked otherwise.
 
 ## 1. Purpose and scope
 
@@ -48,7 +48,7 @@ A resource must link to its actual prerequisites. The numbered route is a high-l
 
 ## 4. Domain map and current status
 
-Status is currently **Planned** unless stated otherwise. The only existing article is explicitly **Draft exists** and remains unreviewed.
+Status is currently **Planned** unless stated otherwise. Existing drafts are explicitly marked and remain unreviewed; a draft does not mean the full topic is covered.
 
 ### A. Numeracy and number sense
 
@@ -56,7 +56,7 @@ Status is currently **Planned** unless stated otherwise. The only existing artic
 |---|---|---|---|
 | MATH-NUM-001 | Quantity and one-to-one correspondence | Quantity, matching, grouping, conservation of count | Planned |
 | MATH-NUM-002 | Counting numbers and zero | Counting, zero, numeral vs number, conventions | Draft exists — unreviewed |
-| MATH-NUM-003 | Numerals and number systems | Hindu-Arabic numerals, positional notation, historical numeral systems | Planned |
+| MATH-NUM-003 | Numerals and number systems | Hindu-Arabic numerals, positional notation, historical numeral systems | Draft exists — partial; unreviewed |
 | MATH-NUM-004 | Place value and base ten | Ones through large place values, regrouping, expanded form | Planned |
 | MATH-NUM-005 | Comparing and ordering numbers | Equality, inequality, ordering, number lines | Planned |
 | MATH-NUM-006 | Estimation and mental arithmetic | Rounding, bounds, reasonableness, mental strategies | Planned |
@@ -302,7 +302,9 @@ These links must eventually be represented as validated prerequisite edges, not 
 
 ## 7. Current gaps
 
-- The existing Counting Numbers and Zero draft has not been independently source-checked or mathematically reviewed.
+- The Counting Numbers and Zero draft has a source record attached but has not been independently source-checked or mathematically reviewed.
+- The Numerals, Place Value, and the Decimal Number System draft has three source records; it has not received independent mathematical or editorial review.
+- The numeration topic remains incomplete: historical numeral systems, additional bases, formal representations, and deeper number-theory connections need separate resources.
 - No systematic coverage exists yet for arithmetic operations, place value, fractions, decimals, ratios, measurement, or elementary algebra.
 - No formal prerequisite graph has been authored for the mathematics domain.
 - No source bibliography has been curated for the mathematics collection.

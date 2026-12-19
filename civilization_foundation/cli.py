@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
+from civilization_foundation.catalog import CatalogError, ResourceCatalog
 from civilization_foundation.collection import validate_collection
 from civilization_foundation.validator import (
     DocumentReadError,
@@ -41,6 +43,22 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("schemas/v0.1"),
     )
+    catalog = subparsers.add_parser("catalog", help="manage the local SQLite resource catalog")
+    catalog_commands = catalog.add_subparsers(dest="catalog_command", required=True)
+
+    scan = catalog_commands.add_parser("scan", help="validate and rebuild the catalog from CKD files")
+    scan.add_argument("--root", type=Path, default=Path("knowledge"))
+    scan.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+    scan.add_argument("--schemas-dir", type=Path, default=Path("schemas/v0.1"))
+
+    listing = catalog_commands.add_parser("list", help="list indexed resources")
+    listing.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+    listing.add_argument("--limit", type=int, default=100)
+
+    show = catalog_commands.add_parser("show", help="show indexed resource metadata")
+    show.add_argument("resource_id")
+    show.add_argument("--database", type=Path, default=Path(".civilization/catalog.sqlite3"))
+
     return parser
 
 
@@ -62,6 +80,37 @@ def main(argv: list[str] | None = None) -> int:
 
         print(f"VALID: {args.document}")
         return 0
+
+    if args.command == "catalog":
+        catalog = ResourceCatalog(args.database)
+        try:
+            if args.catalog_command == "scan":
+                count = catalog.scan(args.root, args.schemas_dir)
+                print(f"INDEXED: {count} resource(s) from {args.root}")
+                print(f"CATALOG: {args.database}")
+                return 0
+            if args.catalog_command == "list":
+                records = catalog.list_resources(args.limit)
+                if not records:
+                    print("No resources indexed.")
+                    return 0
+                for record in records:
+                    print(
+                        f"{record.resource_id}\t{record.title}\t"
+                        f"{record.resource_type}\t{record.language}\t"
+                        f"{record.review_status}\t{record.relative_path}"
+                    )
+                return 0
+            if args.catalog_command == "show":
+                record = catalog.get_resource(args.resource_id)
+                if record is None:
+                    print(f"NOT FOUND: {args.resource_id}", file=sys.stderr)
+                    return 1
+                print(json.dumps(record, ensure_ascii=False, indent=2))
+                return 0
+        except CatalogError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
 
     if args.command == "validate-collection":
         try:

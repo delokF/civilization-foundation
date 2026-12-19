@@ -28,10 +28,11 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 - One taxonomy record: `knowledge/categories/mathematics-arithmetic.json`.
 
 - Initial SQLite Resource Catalog with atomic full-collection scans, SHA-256 snapshot recording, metadata listing, and resource inspection.
-- Catalog CLI commands: `civilization catalog scan`, `civilization catalog list`, and `civilization catalog show`.
+- Catalog CLI commands: `civilization catalog scan`, `list`, `search`, `show`, `export`, `verify`, and `restore`.
 - Catalog database schema versioning through SQLite `PRAGMA user_version`; the default local database path `.civilization/catalog.sqlite3` is ignored by Git.
 - Catalog tests cover indexing, idempotency, invalid-collection safety, stale-entry removal, Unicode paths, CLI scan/list/show behavior, query behavior, and rejection of newer unsupported database versions.
-- Portable CKD inventory manifest export/restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
+- Portable CKD inventory manifest export, non-mutating verification, and restore with exact inventory checks, safe relative paths, file-size checks, SHA-256 verification, and catalog rebuild.
+- Unicode-aware case-insensitive substring search over indexed metadata.
 - Catalog architecture and usage are documented in `docs/architecture/RESOURCE_CATALOG.md` and `tests/README.md`.
 
 ## Validation performed
@@ -49,12 +50,12 @@ The GitHub repository is `delokF/civilization-foundation`. It contains the proje
 
 ## Not implemented or not verified
 
-- The Resource Catalog prototype is implemented with scan/list/show, CKD manifest export, and verified index restore; local search and broader archive workflows remain incomplete.
+- The Resource Catalog prototype supports scan/list/search/show, CKD manifest export/verify/restore, and local index rebuild. Full archive packaging and all-file integrity coverage remain incomplete.
 - No taxonomy authoring/management interface.
 - No persistent source/license registry.
 - No standalone SHA-256 verification command or integrity manifest covering all collection files; current manifest covers CKD documents only.
 - No full archive packaging/import/export workflow; current export/restore handles a CKD inventory manifest and rebuilds the local index.
-- No offline search/viewer.
+- No independent offline viewer or full-text search index; current catalog search is a local metadata substring scan.
 - No production Civilization OS or custom kernel.
 - No complete encyclopedia, history archive, or curriculum corpus.
 - No AI model, training pipeline, or AI service.
@@ -73,8 +74,8 @@ The owner-approved minimal OS direction remains a small layered base with a sepa
 
 1. Review the v0.1 schemas and document unresolved identifier, compatibility, and licensing decisions.
 2. Optimize collection validation so large knowledge archives do not repeatedly reload the schema set.
-3. Add local catalog search and complete the Resource Catalog query interface.
-4. Extend integrity manifests beyond CKD files to all required collection assets and add a standalone verification command; distinguish integrity from authenticity and editorial correctness.
+3. Optimize collection validation so large archives do not reload schema sets for every document.
+4. Extend integrity manifests beyond CKD files to all required collection assets; distinguish integrity from authenticity and editorial correctness.
 5. Design full archive packaging/import/export and test clean restore from a copied archive.
 6. Continue the Mathematics collection with source-aware drafts while keeping editorial approval separate from authorship.
 

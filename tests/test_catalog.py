@@ -14,14 +14,18 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas" / "v0.1"
 SOURCE_CKD = ROOT / "knowledge/mathematics/arithmetic/counting-numbers-and-zero.ckd.json"
 SOURCE_CATEGORY = ROOT / "knowledge/categories/mathematics-arithmetic.json"
+SOURCE_MANITOBA = ROOT / "knowledge/sources/manitoba-grade-6-mathematics-2014.json"
 
 
 def make_collection(root: Path, *, unicode_directory: bool = False) -> Path:
     category_dir = root / "categories"
+    source_dir = root / "sources"
     resource_dir = root / ("数学" if unicode_directory else "mathematics")
     category_dir.mkdir(parents=True)
+    source_dir.mkdir(parents=True)
     resource_dir.mkdir(parents=True)
     shutil.copyfile(SOURCE_CATEGORY, category_dir / "arithmetic.json")
+    shutil.copyfile(SOURCE_MANITOBA, source_dir / "manitoba-grade-6-mathematics-2014.json")
     shutil.copyfile(SOURCE_CKD, resource_dir / "numbers.ckd.json")
     return root
 

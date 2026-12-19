@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "id": "cf:source:manitoba:grade-6-mathematics-2014",
+  "source_type": "government_education_reference",
+  "title": "Grade 6 Mathematics: Support Document for Teachers",
+  "creators": [
+    "Manitoba Education and Advanced Learning"
+  ],
+  "publisher": "Government of Manitoba",
+  "published_at": "2014",
+  "stable_locator": "https://www.edu.gov.mb.ca/k12/cur/math/support_gr6/full_doc.pdf",
+  "accessed_at": "2026-12-19T00:00:00Z",
+  "rights_status": "unknown",
+  "license_identifier": null,
+  "attribution_required": true,
+  "evidence_notes": "The glossary defines the base-ten number system, place value, numeral, number, decimal, and decimal point. The title page identifies the Government of Manitoba as copyright holder; no redistribution license was established here. Used only as a bibliographic reference; no document text or figures are reproduced.",
+  "retrieval_notes": "Inspected PDF title/copyright page and glossary on printed pages 4–5."
+}

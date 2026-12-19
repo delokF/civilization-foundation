@@ -2,7 +2,7 @@
 
 **Last documentation update:** 2026-12-19  
 **Branch:** `main`  
-**Implementation status:** Initial Python validation engine, collection validator, and CLI are implemented; one original Mathematics CKD draft exists; Resource Catalog is not implemented.
+**Implementation status:** Initial Python validation engine, collection validator, CLI, and rebuildable SQLite Resource Catalog are implemented; one original Mathematics CKD draft exists.
 
 ## Verified repository state
 

@@ -26,7 +26,8 @@ This roadmap translates the long-term Civilization OS goal into staged, testable
 - [x] Add pytest cases for CKD schema validation, collection references, duplicate IDs, and prerequisite cycles.
 - [x] Add GitHub Actions CI for package installation, tests, and resource/collection validation commands.
 - [x] Verify CI: the full test suite, Basic Electricity validation, and knowledge collection validation passed in GitHub Actions run 15.
-- [ ] Implement local Resource Catalog prototype.
+- [x] Implement the initial rebuildable SQLite index with scan/list/show CLI and collection-validation gate.
+- [ ] Complete the Resource Catalog prototype with portable metadata export and verified restore/rebuild workflow.
 - [ ] Implement SHA-256 integrity generation and verification.
 - [ ] Implement import/export to documented portable files.
 - [ ] Verify clean checkout, offline operation, export, and restore.

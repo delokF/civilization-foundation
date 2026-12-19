@@ -214,10 +214,13 @@ def test_export_rejects_stale_catalog_after_source_changes(tmp_path: Path) -> No
     catalog = ResourceCatalog(tmp_path / "catalog.sqlite3")
     catalog.scan(root, SCHEMAS)
     source = root / "mathematics" / "numbers.ckd.json"
-    source.write_text(source.read_text(encoding="utf-8") + "\\n", encoding="utf-8")
+    document = json.loads(source.read_text(encoding="utf-8"))
+    document["metadata"]["title"] += " changed"
+    source.write_text(json.dumps(document), encoding="utf-8")
 
     with pytest.raises(CatalogError, match="changed since the last catalog scan"):
         catalog.export_manifest(root, tmp_path / "manifest.json")
+
 
 def test_search_is_unicode_casefolded_and_matches_metadata(tmp_path: Path) -> None:
     root = make_collection(tmp_path / "knowledge", unicode_directory=True)

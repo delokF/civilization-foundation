@@ -34,3 +34,6 @@ civilization catalog show cf:knowledge:mathematics:counting-numbers-and-zero
 
 The default local database is `.civilization/catalog.sqlite3`; it is generated data
 and is excluded from version control.
+
+Additional catalog tests cover manifest export/restore, digest mismatch detection,
+unsafe manifest paths, stale-index rejection, and the CLI export/restore commands.
